@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact / Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Courgette&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="steamCookieToast" class="steam-toast" role="dialog" aria-live="polite" aria-label="Cookie notification">
+        <div class="steam-toast__icon" id="cookieToastIcon">🍪</div>
+        <div class="steam-toast__content">
+            <div class="steam-toast__badge" id="cookieToastBadge">SYSTEM NOTIFICATION</div>
+            <div class="steam-toast__title" id="cookieToastTitle">We use Cookies</div>
+            <p class="steam-toast__text" id="cookieToastText">
+                Confirm Cookie usage to save your data and profile in your browser.
+            </p>
+            <div class="steam-toast__actions" id="cookieToastActions">
+                <button type="button" id="acceptCookieBtn" class="steam-toast__btn steam-toast__btn--primary">
+                    Confirm and save
+                </button>
+                <button type="button" id="declineCookieBtn" class="steam-toast__btn steam-toast__btn--ghost">
+                    Without Cookies
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="tg-bg" aria-hidden="true">
+        <div class="tg-blob tg-blob--1"></div>
+        <div class="tg-blob tg-blob--2"></div>
+        <div class="tg-blob tg-blob--3"></div>
+        <div class="tg-blob tg-blob--4"></div>
+        <div class="tg-pattern"></div>
+    </div>
+
+    <div class="contact-container">
+        <svg class="eva-logo" viewBox="0 0 320 160" role="img" aria-label="eva">
+            <g transform="translate(-6 4)">
+                <path d="M62 36C66 14 92 6 116 12C112 34 90 46 62 36Z" fill="#9bd4ff" />
+                <path d="M70 34C84 26 98 20 110 15" fill="none" stroke="#050c1b" stroke-width="2" stroke-linecap="round"
+                    opacity=".55" />
+            </g>
+            <text x="124" y="122" text-anchor="end" font-family="'Baloo 2','Arial Black',sans-serif" font-weight="800"
+                font-size="140" fill="#2f80ed">e</text>
+            <text x="118" y="122" text-anchor="start" font-family="'Baloo 2','Arial Black',sans-serif" font-weight="800"
+                font-size="140" fill="#8fd3ff">va</text>
+            <path d="M40 134Q160 158 282 122Q160 144 40 134Z" fill="#2f80ed" />
+        </svg>
+
+        <svg class="garland" viewBox="0 0 800 64" aria-hidden="true">
+            <style>
+                .a1 {
+                    animation: tw 2.6s ease-in-out infinite
+                }
+
+                .a2 {
+                    animation: tw 2.6s ease-in-out .9s infinite
+                }
+
+                .a3 {
+                    animation: tw 2.6s ease-in-out 1.7s infinite
+                }
+
+                @keyframes tw {
+
+                    0%,
+                    100% {
+                        opacity: 1
+                    }
+
+                    50% {
+                        opacity: .4
+                    }
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+
+                    .a1,
+                    .a2,
+                    .a3 {
+                        animation: none
+                    }
+                }
+            </style>
+            <defs>
+                <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+                    <feGaussianBlur stdDeviation="3" result="b" />
+                    <feMerge>
+                        <feMergeNode in="b" />
+                        <feMergeNode in="b" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+
+                <g id="bulb">
+                    <rect x="-2.8" y="-1" width="5.6" height="5.5" rx="1.2" fill="#6b86a6" />
+                    <path d="M-4.4 4.5C-7 13 -2.6 19 0 19C2.6 19 7 13 4.4 4.5Z" />
+                    <ellipse cx="-1.5" cy="10" rx="1" ry="2.8" fill="#fff" opacity=".6" />
+                </g>
+
+                <g id="swagA">
+                    <path d="M0 8Q50 48 100 8" fill="none" stroke="#7fb4e6" stroke-width="1.8" stroke-linecap="round" />
+                    <circle cx="0" cy="8" r="2.8" fill="#cfe8ff" />
+                    <g filter="url(#glow)">
+                        <use href="#bulb" transform="translate(20 20.8) scale(1.3)" fill="#ffd36b" class="a1" />
+                        <use href="#bulb" transform="translate(50 28) scale(1.3)" fill="#ff6f7d" class="a2" />
+                        <use href="#bulb" transform="translate(80 20.8) scale(1.3)" fill="#7fd1ff" class="a3" />
+                    </g>
+                </g>
+                <g id="swagB">
+                    <path d="M0 8Q50 48 100 8" fill="none" stroke="#7fb4e6" stroke-width="1.8" stroke-linecap="round" />
+                    <circle cx="0" cy="8" r="2.8" fill="#cfe8ff" />
+                    <g filter="url(#glow)">
+                        <use href="#bulb" transform="translate(20 20.8) scale(1.3)" fill="#8be9a8" class="a3" />
+                        <use href="#bulb" transform="translate(50 28) scale(1.3)" fill="#ffd36b" class="a1" />
+                        <use href="#bulb" transform="translate(80 20.8) scale(1.3)" fill="#ff6f7d" class="a2" />
+                    </g>
+                </g>
+            </defs>
+
+            <use href="#swagA" x="0" />
+            <use href="#swagB" x="100" />
+            <use href="#swagA" x="200" />
+            <use href="#swagB" x="300" />
+            <use href="#swagA" x="400" />
+            <use href="#swagB" x="500" />
+            <use href="#swagA" x="600" />
+            <use href="#swagB" x="700" />
+            <circle cx="800" cy="8" r="2.8" fill="#cfe8ff" />
+        </svg>
+
+        <p class="note">Educational project, not affiliated with the EVA network</p>
+
+        <form action="#" method="POST" novalidate>
+            <div class="form-group">
+                <label for="firstname">First name</label>
+                <input type="text" id="firstname" name="firstname">
+            </div>
+            <div class="form-group">
+                <label for="lastname">Last name</label>
+                <input type="text" id="lastname" name="lastname">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email address</label>
+                <div class="email-wrapper">
+                    <input type="text" id="email" name="email_user" placeholder="your email">
+                    <select name="email_domain" class="email-select">
+                        <option value="@gmail.com">@gmail.com</option>
+                        <option value="@ukr.net">@ukr.net</option>
+                        <option value="@i.ua">@i.ua</option>
+                        <option value="@meta.ua">@meta.ua</option>
+                        <option value="@outlook.com">@outlook.com</option>
+                        <option value="@icloud.com">@icloud.com</option>
+                        <option value="@yahoo.com">@yahoo.com</option>
+                        <option value="@proton.me">@proton.me</option>
+                        <option value="@itstep.academy">@itstep.academy</option>
+                        <option value="@itstep.org">@itstep.org</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password (6-10 chars, letters, numbers, - . / #)</label>
+                <input type="password" id="password" name="password" placeholder="*******" autocomplete="new-password">
+            </div>
+            <div class="form-group">
+                <label>Seating preference</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="seating" value="indoor"> Indoor (Home)
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="seating" value="outdoor"> Outdoor (Office)
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group full">
+                <label>Birth date (minimum 14 years old)</label>
+                <div class="datetime-grid">
+                    <div>
+                        <span class="sub-label">Day</span>
+                        <input type="number" name="birth_day" min="1" max="31">
+                    </div>
+                    <div>
+                        <span class="sub-label">Month</span>
+                        <select name="birth_month">
+                            <option value="" disabled selected></option>
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </div>
+                    <div>
+                        <span class="sub-label">Year</span>
+                        <input type="number" name="birth_year" min="1920" max="2012">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group full">
+                <label for="requests">Additional requests</label>
+                <input type="text" id="requests" name="requests">
+            </div>
+            <div class="checkbox-group full">
+                <input type="checkbox" id="newsletter" name="newsletter">
+                <label for="newsletter">Yes, subscribe me to your newsletter.</label>
+            </div>
+            <button type="submit" class="submit-btn full">Request booking</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.querySelector('.contact-container form');
+        const emailUserInput = document.getElementById('email');
+        const emailDomainSelect = form.querySelector('select[name="email_domain"]');
+        const phoneInput = document.getElementById('phone');
+
+        const cookieToast = document.getElementById('steamCookieToast');
+        const cookieToastIcon = document.getElementById('cookieToastIcon');
+        const cookieToastBadge = document.getElementById('cookieToastBadge');
+        const cookieToastTitle = document.getElementById('cookieToastTitle');
+        const cookieToastText = document.getElementById('cookieToastText');
+        const cookieToastActions = document.getElementById('cookieToastActions');
+        const acceptCookieBtn = document.getElementById('acceptCookieBtn');
+        const declineCookieBtn = document.getElementById('declineCookieBtn');
+
+        const CANDY_CHECK_SVG = `
+            <svg viewBox="0 0 44 44" width="34" height="34" aria-hidden="true">
+                <circle cx="22" cy="22" r="17" fill="rgba(74, 222, 128, 0.14)" stroke="#4ade80" stroke-width="2" />
+                <path d="M13 23L19.5 29.5L31.5 16"
+                    fill="none" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M13 23L19.5 29.5L31.5 16"
+                    fill="none" stroke="#ff5c77" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"
+                    stroke-dasharray="4 4" />
+            </svg>
+        `;
+
+        const SAD_GINGERBREAD_SVG = `
+            <svg viewBox="0 0 44 44" width="34" height="34" aria-hidden="true">
+                <circle cx="22" cy="22" r="17" fill="#c67d43" stroke="#7c471e" stroke-width="2" />
+                <circle cx="22" cy="22" r="13.5" fill="none" stroke="#fff3e0" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.7" />
+                <circle cx="16.5" cy="19" r="2" fill="#2b1608" />
+                <circle cx="27.5" cy="19" r="2" fill="#2b1608" />
+                <path d="M16 28.5Q22 23.5 28 28.5"
+                    fill="none" stroke="#2b1608" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+        `;
+
+        let pendingAccountData = null;
+        let cookieConsent = null;
+        let toastHideTimer = null;
+
+        function setCookie(name, value, days = 7) {
+            const maxAge = days * 24 * 60 * 60;
+            document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(
+                JSON.stringify(value)
+            )}; max-age=${maxAge}; path=/; SameSite=Lax`;
+        }
+
+        function getCookie(name) {
+            const target = `${encodeURIComponent(name)}=`;
+            const parts = document.cookie.split('; ');
+
+            for (const part of parts) {
+                if (part.startsWith(target)) {
+                    const raw = decodeURIComponent(part.slice(target.length));
+                    try {
+                        return JSON.parse(raw);
+                    } catch {
+                        return raw;
+                    }
+                }
+            }
+            return null;
+        }
+
+        function setFieldError(inputEl, message) {
+            if (!inputEl) {
+                return;
+            }
+
+            const group = inputEl.closest('.form-group');
+            if (!group) {
+                return;
+            }
+
+            group.classList.add('has-error');
+
+            let msgEl = group.querySelector('.field-error-msg');
+            if (!msgEl) {
+                msgEl = document.createElement('div');
+                msgEl.className = 'field-error-msg';
+                group.appendChild(msgEl);
+            }
+            msgEl.textContent = message;
+            inputEl.focus();
+        }
+
+        function clearAllFieldErrors() {
+            form.querySelectorAll('.form-group.has-error').forEach((group) => {
+                group.classList.remove('has-error');
+            });
+
+            form.querySelectorAll('.field-error-msg').forEach((msg) => {
+                msg.remove();
+            });
+        }
+
+        form.querySelectorAll('input, select').forEach((el) => {
+            const clearGroupError = () => {
+                const group = el.closest('.form-group');
+                if (!group) {
+                    return;
+                }
+
+                group.classList.remove('has-error');
+                const errorMsg = group.querySelector('.field-error-msg');
+                if (errorMsg) {
+                    errorMsg.remove();
+                }
+            };
+
+            el.addEventListener('input', clearGroupError);
+            el.addEventListener('change', clearGroupError);
+        });
+
+        function isLeapYear(year) {
+            const y = Number(year);
+            if (!y) {
+                return false;
+            }
+
+            return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+        }
+
+        function getMaxDaysInMonth(month, year) {
+            const m = Number(month);
+            if (!m) {
+                return 31;
+            }
+
+            if (m === 2) {
+                if (isLeapYear(year)) {
+                    return 29;
+                } else {
+                    return 28;
+                }
+            }
+
+            if ([4, 6, 9, 11].includes(m)) {
+                return 30;
+            }
+
+            return 31;
+        }
+
+        function syncDayLimit(dayInput, monthSelect, yearInput) {
+            if (!dayInput || !monthSelect) {
+                return;
+            }
+
+            const maxDays = getMaxDaysInMonth(monthSelect.value, yearInput?.value);
+            dayInput.max = String(maxDays);
+
+            const currentDay = Number(dayInput.value);
+            if (currentDay > maxDays) {
+                dayInput.value = String(maxDays);
+            } else if (dayInput.value !== '' && currentDay < 1) {
+                dayInput.value = '1';
+            }
+        }
+
+        const birthDayInput = form.querySelector('input[name="birth_day"]');
+        const birthMonthSelect = form.querySelector('select[name="birth_month"]');
+        const birthYearInput = form.querySelector('input[name="birth_year"]');
+
+        function updateBirthYearMax() {
+            if (!birthYearInput) {
+                return;
+            }
+
+            const now = new Date();
+            const maxBirthYear = now.getFullYear() - 14;
+            birthYearInput.max = String(maxBirthYear);
+        }
+        updateBirthYearMax();
+
+        [birthDayInput, birthMonthSelect, birthYearInput].forEach((el) => {
+            el?.addEventListener('change', () => {
+                syncDayLimit(birthDayInput, birthMonthSelect, birthYearInput);
+            });
+
+            el?.addEventListener('input', () => {
+                syncDayLimit(birthDayInput, birthMonthSelect, birthYearInput);
+            });
+        });
+
+        function isAtLeast14YearsOld(day, month, year) {
+            if (!day || !month || !year) {
+                return false;
+            }
+
+            const d = Number(day);
+            const m = Number(month);
+            const y = Number(year);
+            const maxDays = getMaxDaysInMonth(m, y);
+
+            if (m < 1 || m > 12 || d < 1 || d > maxDays) {
+                return false;
+            }
+
+            const birthDate = new Date(y, m - 1, d);
+            const today = new Date();
+            const minAllowedDate = new Date(
+                today.getFullYear() - 14,
+                today.getMonth(),
+                today.getDate()
+            );
+
+            return birthDate <= minAllowedDate;
+        }
+
+        emailDomainSelect?.addEventListener('change', () => {
+            const chosenDomain = emailDomainSelect.value;
+            const currentVal = emailUserInput.value.trim();
+            if (!currentVal) {
+                return;
+            }
+
+            const atIndex = currentVal.indexOf('@');
+            const localPart = atIndex === -1 ? currentVal : currentVal.slice(0, atIndex);
+            emailUserInput.value = `${localPart}${chosenDomain}`;
+        });
+
+        emailUserInput.addEventListener('blur', () => {
+            const val = emailUserInput.value.trim();
+            if (!val) {
+                return;
+            }
+
+            if (val.includes('@')) {
+                const domainPart = val.slice(val.indexOf('@')).toLowerCase();
+                const matched = Array.from(emailDomainSelect.options).find(
+                    (opt) => opt.value.toLowerCase() === domainPart
+                );
+                if (matched) {
+                    emailDomainSelect.value = matched.value;
+                }
+            } else {
+                emailUserInput.value = `${val}${emailDomainSelect.value}`;
+            }
+        });
+
+        const TOAST_DURATION = 4000;
+        const CONFIRM_FEEDBACK_DURATION = 1200;
+
+        function resetCookieToastContent() {
+            if (!cookieToast) {
+                return;
+            }
+
+            clearTimeout(toastHideTimer);
+            cookieToast.classList.remove('is-confirmed', 'is-declined', 'is-timer-running');
+            cookieToast.style.removeProperty('--toast-duration');
+
+            if (cookieToastIcon) {
+                cookieToastIcon.innerHTML = '🍪';
+            }
+            if (cookieToastBadge) {
+                cookieToastBadge.textContent = 'SYSTEM NOTIFICATION';
+            }
+            if (cookieToastTitle) {
+                cookieToastTitle.textContent = 'We use Cookies';
+            }
+            if (cookieToastText) {
+                cookieToastText.textContent = 'Confirm Cookie usage to save your data and profile in your browser.';
+            }
+            if (cookieToastActions) {
+                cookieToastActions.style.display = 'flex';
+            }
+        }
+
+        function startToastCountdown(duration = TOAST_DURATION) {
+            if (!cookieToast) {
+                return;
+            }
+
+            clearTimeout(toastHideTimer);
+            cookieToast.classList.remove('is-timer-running');
+            cookieToast.style.setProperty('--toast-duration', `${duration}ms`);
+            void cookieToast.offsetWidth;
+            cookieToast.classList.add('is-timer-running');
+
+            toastHideTimer = setTimeout(() => {
+                cookieToast.classList.remove('is-visible', 'is-timer-running', 'is-confirmed', 'is-declined');
+            }, duration);
+        }
+
+        function showCookieToast() {
+            if (!cookieToast) {
+                return;
+            }
+
+            resetCookieToastContent();
+            cookieToast.classList.remove('is-visible');
+            void cookieToast.offsetWidth;
+            cookieToast.classList.add('is-visible');
+            startToastCountdown(TOAST_DURATION);
+        }
+
+        function setToastConfirmedState(message) {
+            if (!cookieToast) {
+                return;
+            }
+
+            cookieToast.classList.remove('is-declined');
+            cookieToast.classList.add('is-confirmed', 'is-visible');
+
+            if (cookieToastIcon) {
+                cookieToastIcon.innerHTML = CANDY_CHECK_SVG;
+            }
+            if (cookieToastBadge) {
+                cookieToastBadge.textContent = 'COOKIE STATUS';
+            }
+            if (cookieToastTitle) {
+                cookieToastTitle.textContent = 'Confirmed';
+            }
+            if (cookieToastText) {
+                cookieToastText.textContent = message || 'Cookies confirmed — profile data will be saved.';
+            }
+            if (cookieToastActions) {
+                cookieToastActions.style.display = 'none';
+            }
+
+            startToastCountdown(CONFIRM_FEEDBACK_DURATION);
+        }
+
+        function setToastDeclinedState(message) {
+            if (!cookieToast) {
+                return;
+            }
+
+            cookieToast.classList.remove('is-confirmed');
+            cookieToast.classList.add('is-declined', 'is-visible');
+
+            if (cookieToastIcon) {
+                cookieToastIcon.innerHTML = SAD_GINGERBREAD_SVG;
+            }
+            if (cookieToastBadge) {
+                cookieToastBadge.textContent = 'COOKIE STATUS';
+            }
+            if (cookieToastTitle) {
+                cookieToastTitle.textContent = 'Not confirmed';
+            }
+            if (cookieToastText) {
+                cookieToastText.textContent = message || 'Cookies declined.';
+            }
+            if (cookieToastActions) {
+                cookieToastActions.style.display = 'none';
+            }
+
+            startToastCountdown(CONFIRM_FEEDBACK_DURATION);
+        }
+
+        function persistAccount(data) {
+            setCookie('evaUserAccount', data, 7);
+            localStorage.setItem('evaUserAccount', JSON.stringify(data));
+        }
+
+        function finishRegistration(data) {
+            setToastConfirmedState(`Account ${data.fullEmail} saved! Redirecting...`);
+            setTimeout(() => {
+                window.location.href = 'main.html';
+            }, 1250);
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(showCookieToast, 500);
+        });
+
+        acceptCookieBtn?.addEventListener('click', () => {
+            cookieConsent = 'accepted';
+            localStorage.setItem('evaCookieConsent', 'accepted');
+            setCookie('evaCookieConsent', 'accepted', 30);
+
+            if (pendingAccountData) {
+                persistAccount(pendingAccountData);
+                const saved = pendingAccountData;
+                pendingAccountData = null;
+                finishRegistration(saved);
+            } else {
+                setToastConfirmedState('Cookies confirmed — data will be saved.');
+            }
+        });
+
+        declineCookieBtn?.addEventListener('click', () => {
+            cookieConsent = 'declined';
+            localStorage.setItem('evaCookieConsent', 'declined');
+
+            if (pendingAccountData) {
+                const tempData = pendingAccountData;
+                pendingAccountData = null;
+                setToastDeclinedState(`Not confirmed — continuing without Cookies for ${tempData.fullEmail}.`);
+                setTimeout(() => {
+                    window.location.href = 'main.html';
+                }, 1250);
+            } else {
+                setToastDeclinedState('Not confirmed — continuing without Cookies.');
+            }
+        });
+
+        function restoreAccountFromCookie() {
+            const saved = getCookie('evaUserAccount');
+            if (!saved) {
+                return;
+            }
+
+            form.firstname.value = saved.firstname || '';
+            form.lastname.value = saved.lastname || '';
+            form.email_user.value = saved.fullEmail || saved.emailUser || '';
+
+            if (saved.emailDomain) {
+                emailDomainSelect.value = saved.emailDomain;
+            }
+
+            form.phone.value = saved.phone || '';
+
+            if (saved.seating) {
+                const radio = form.querySelector(`input[name="seating"][value="${saved.seating}"]`);
+                if (radio) {
+                    radio.checked = true;
+                }
+            }
+
+            if (saved.birthDate && birthDayInput && birthMonthSelect && birthYearInput) {
+                birthDayInput.value = saved.birthDate.day || '';
+                birthMonthSelect.value = saved.birthDate.month || '';
+                birthYearInput.value = saved.birthDate.year || '';
+                syncDayLimit(birthDayInput, birthMonthSelect, birthYearInput);
+            }
+
+            form.requests.value = saved.requests || '';
+            form.newsletter.checked = Boolean(saved.newsletter);
+        }
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            clearAllFieldErrors();
+
+            const firstname = form.firstname.value.trim();
+            const lastname = form.lastname.value.trim();
+
+            const rawEmail = emailUserInput.value.trim();
+            const emailDomain = emailDomainSelect.value;
+            const emailUser = rawEmail.includes('@')
+                ? rawEmail.slice(0, rawEmail.indexOf('@'))
+                : rawEmail;
+            const fullEmail = rawEmail.includes('@') ? rawEmail : `${emailUser}${emailDomain}`;
+
+            const phone = phoneInput.value.trim();
+            const password = form.password.value;
+            const seatingRadio = form.querySelector('input[name="seating"]:checked');
+
+            const bDay = birthDayInput ? birthDayInput.value.trim() : '';
+            const bMonth = birthMonthSelect ? birthMonthSelect.value : '';
+            const bYear = birthYearInput ? birthYearInput.value.trim() : '';
+
+            if (!firstname) {
+                setFieldError(form.firstname, 'Please enter your first name.');
+                return;
+            }
+            if (firstname.length < 2) {
+                setFieldError(form.firstname, 'First name must be at least 2 characters long.');
+                return;
+            }
+
+            if (!lastname) {
+                setFieldError(form.lastname, 'Please enter your last name.');
+                return;
+            }
+            if (lastname.length < 2) {
+                setFieldError(form.lastname, 'Last name must be at least 2 characters long.');
+                return;
+            }
+
+            if (!emailUser) {
+                setFieldError(emailUserInput, 'Please enter your email address.');
+                return;
+            }
+            if (!/^[A-Za-z0-9._-]+$/.test(emailUser)) {
+                setFieldError(emailUserInput, 'Only Latin letters, digits, dots, hyphens, and underscores are allowed.');
+                return;
+            }
+
+            if (phone && !/^\+?[0-9\s\-()]{7,18}$/.test(phone)) {
+                setFieldError(phoneInput, 'Please enter a valid phone number.');
+                return;
+            }
+
+            if (!password) {
+                setFieldError(form.password, 'Please create a password.');
+                return;
+            }
+            if (!/^[A-Za-z0-9\-./#]{6,10}$/.test(password)) {
+                setFieldError(form.password, '6–10 characters: letters, digits, and - . / # only.');
+                return;
+            }
+
+            if (birthDayInput && birthMonthSelect && birthYearInput) {
+                if (!bDay || !bMonth || !bYear) {
+                    setFieldError(birthDayInput, 'Please select your full birth date.');
+                    return;
+                }
+                if (!isAtLeast14YearsOld(bDay, bMonth, bYear)) {
+                    setFieldError(birthYearInput, 'You must be at least 14 years old.');
+                    return;
+                }
+            }
+
+            const accountData = {
+                firstname,
+                lastname,
+                emailUser,
+                emailDomain,
+                fullEmail,
+                phone,
+                seating: seatingRadio ? seatingRadio.value : 'indoor',
+                birthDate: { day: bDay, month: bMonth, year: bYear },
+                requests: form.requests.value.trim(),
+                newsletter: form.newsletter.checked,
+                registeredAt: new Date().toLocaleString('en-US')
+            };
+
+            if (cookieConsent === 'accepted') {
+                persistAccount(accountData);
+                finishRegistration(accountData);
+            } else if (cookieConsent === 'declined') {
+                setToastDeclinedState(`Not confirmed — redirecting without saving ${accountData.fullEmail}.`);
+                setTimeout(() => {
+                    window.location.href = 'main.html';
+                }, 1400);
+            } else {
+                pendingAccountData = accountData;
+                showCookieToast();
+            }
+        });
+
+        restoreAccountFromCookie();
+    </script>
+</body>
+
+</html>
