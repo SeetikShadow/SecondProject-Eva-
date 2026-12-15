@@ -64,7 +64,6 @@
 <path fill="none" stroke="#7fb89a" stroke-width="2" d="M0-18Q2-8 0-4L-9 7M0-4L2 14M0-4L11 6"/>
 <g fill="#e0485a"><circle cx="-10" cy="10" r="7"/><circle cx="3" cy="17" r="7"/><circle cx="12" cy="8" r="7"/></g>
 </g>
-<!-- снежинки -->
 <use href="#f" x="160" y="45"/>
 <use href="#f" x="45" y="170"/>
 <use href="#f" x="280" y="170"/>

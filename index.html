@@ -610,6 +610,8 @@
                 const saved = pendingAccountData;
                 pendingAccountData = null;
                 finishRegistration(saved);
+            } else if (restoreAccountFromCookie()) {
+                setToastConfirmedState('Cookies confirmed — your saved data was filled in.');
             } else {
                 setToastConfirmedState('Cookies confirmed — data will be saved.');
             }
@@ -618,6 +620,7 @@
         declineCookieBtn?.addEventListener('click', () => {
             cookieConsent = 'declined';
             localStorage.setItem('evaCookieConsent', 'declined');
+            clearForm();
 
             if (pendingAccountData) {
                 const tempData = pendingAccountData;
@@ -627,14 +630,21 @@
                     window.location.href = 'main.html';
                 }, 1250);
             } else {
-                setToastDeclinedState('Not confirmed — continuing without Cookies.');
+                setToastDeclinedState('Not confirmed — the form was cleared, enter your data manually.');
             }
         });
 
+        function clearForm() {
+            form.reset();
+            clearAllFieldErrors();
+            syncDayLimit(birthDayInput, birthMonthSelect, birthYearInput);
+        }
+
         function restoreAccountFromCookie() {
-            const saved = getCookie('evaUserAccount');
+            const saved = getCookie('evaUserAccount')
+                || JSON.parse(localStorage.getItem('evaUserAccount') || 'null');
             if (!saved) {
-                return;
+                return false;
             }
 
             form.firstname.value = saved.firstname || '';
@@ -663,6 +673,7 @@
 
             form.requests.value = saved.requests || '';
             form.newsletter.checked = Boolean(saved.newsletter);
+            return true;
         }
 
         form.addEventListener('submit', (event) => {
@@ -766,8 +777,6 @@
                 showCookieToast();
             }
         });
-
-        restoreAccountFromCookie();
     </script>
 </body>
 
