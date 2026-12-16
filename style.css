@@ -17,7 +17,6 @@ body {
     overflow-x: hidden;
 }
 
-/* Анимированный тёмно-синий зимний фон всей страницы */
 .tg-bg {
     position: fixed;
     inset: 0;
@@ -501,19 +500,49 @@ body {
     filter: contrast(1.25) saturate(1.1) brightness(0.7);
 }
 
-.tg-blob--1 { background: #1d44b0; opacity: 0.7; }
-.tg-blob--2 { background: #4a2094; opacity: 0.65; }
-.tg-blob--3 { background: #2a3cb0; opacity: 0.4; }
-.tg-blob--4 { background: #58279e; opacity: 0.4; }
+.tg-blob--1 {
+    background: #1d44b0;
+    opacity: 0.7;
+}
+
+.tg-blob--2 {
+    background: #4a2094;
+    opacity: 0.65;
+}
+
+.tg-blob--3 {
+    background: #2a3cb0;
+    opacity: 0.4;
+}
+
+.tg-blob--4 {
+    background: #58279e;
+    opacity: 0.4;
+}
 
 .tg-pattern {
     opacity: 0.7;
 }
 
-.tg-blob--1 { background: #2152d6; opacity: 0.85; }
-.tg-blob--2 { background: #5a24b0; opacity: 0.8; }
-.tg-blob--3 { background: #2f46d0; opacity: 0.55; }
-.tg-blob--4 { background: #6a2fc0; opacity: 0.55; }
+.tg-blob--1 {
+    background: #2152d6;
+    opacity: 0.85;
+}
+
+.tg-blob--2 {
+    background: #5a24b0;
+    opacity: 0.8;
+}
+
+.tg-blob--3 {
+    background: #2f46d0;
+    opacity: 0.55;
+}
+
+.tg-blob--4 {
+    background: #6a2fc0;
+    opacity: 0.55;
+}
 
 .tg-pattern {
     opacity: 1;
@@ -572,6 +601,7 @@ label,
 input:-webkit-autofill {
     box-shadow: 0 0 0 100px #04040f inset;
 }
+
 body {
     padding: 16px 20px;
 }
@@ -632,13 +662,24 @@ label {
 }
 
 @media (max-height: 800px) {
-    .eva-logo { max-width: 230px; }
-    .garland { max-width: 400px; }
-    .contact-container { padding-top: 18px; padding-bottom: 20px; }
+    .eva-logo {
+        max-width: 230px;
+    }
+
+    .garland {
+        max-width: 400px;
+    }
+
+    .contact-container {
+        padding-top: 18px;
+        padding-bottom: 20px;
+    }
 }
 
 @media (max-width: 700px) {
-    form { grid-template-columns: 1fr; }
+    form {
+        grid-template-columns: 1fr;
+    }
 }
 
 .form-status {
@@ -776,6 +817,7 @@ label {
     background: rgba(255, 255, 255, 0.14);
     color: #fff;
 }
+
 .form-group.has-error input,
 .form-group.has-error select {
     border-color: #ff6f7d;
@@ -808,9 +850,19 @@ label {
 }
 
 @keyframes fieldShake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-5px); }
-    75% { transform: translateX(5px); }
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
 }
 
 @keyframes errorPop {
@@ -818,11 +870,13 @@ label {
         opacity: 0;
         transform: translateY(-4px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
+
 .steam-toast {
     position: fixed;
     right: 20px;
@@ -869,7 +923,72 @@ label {
     from {
         transform: scaleY(1);
     }
+
     to {
         transform: scaleY(0);
+    }
+}
+
+.contact-container>svg.garland-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.g-wire {
+    fill: none;
+    stroke: #7fb4e6;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    opacity: 0.85;
+}
+
+.g-bulb path,
+.g-halo {
+    fill: currentColor;
+}
+
+.g-halo {
+    opacity: 0.3;
+}
+
+.g-bulb {
+    animation: gChase 2.6s ease-in-out infinite;
+}
+
+@keyframes gChase {
+
+    0%,
+    100% {
+        opacity: 0.25;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    40% {
+        opacity: 0.25;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .g-bulb {
+        animation: none;
+        opacity: 1;
+    }
+}
+
+/* логотип крупнее */
+.eva-logo {
+    max-width: 400px;
+}
+
+@media (max-height: 800px) {
+    .eva-logo {
+        max-width: 300px;
     }
 }

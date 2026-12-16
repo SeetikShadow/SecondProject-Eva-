@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Unbounded:wght@500;600&display=swap');
+
+.topbar {
+    border: 0 !important;
+    border-image: none !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+}
+.topbar::after { display: none !important; }
+.topbar h1 {
+    font-family: 'Unbounded', Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: #111 !important;
+    background: none !important;
+    background-clip: border-box !important;
+    -webkit-background-clip: border-box !important;
+    -webkit-text-fill-color: #111 !important;
+}
+body.admin-mode .topbar h1::after {
+    content: '_';
+    margin-left: 3px;
+    animation: cyBlink 1s steps(1) infinite;
+}
+@keyframes cyBlink { 50% { opacity: 0; } }
+
+body.admin-mode { background: #02070c; }
+body.admin-mode .tg-bg {
+    filter: none;
+    background: radial-gradient(circle at 18% 12%, #0c3347 0%, #061520 45%, #02070c 100%);
+}
+body.admin-mode .tg-blob--1 { background: #00a8b5; opacity: 0.38; }
+body.admin-mode .tg-blob--2 { background: #0b4fd0; opacity: 0.4; }
+body.admin-mode .tg-blob--3 { background: #00c853; opacity: 0.16; }
+body.admin-mode .tg-blob--4 { background: #00e5ff; opacity: 0.18; }
+body.admin-mode .tg-pattern {
+    background-image: url('cyber.svg');
+    background-size: 360px 360px;
+    opacity: 0.75;
+    animation: cyDrift 70s linear infinite;
+}
+body.admin-mode .tg-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(0, 229, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+body.admin-mode .tg-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(to bottom, transparent, rgba(0, 255, 200, 0.09), transparent) 0 -240px / 100% 240px no-repeat,
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px);
+    animation: cyBeam 8s linear infinite;
+}
+@keyframes cyDrift { from { background-position: 0 0; } to { background-position: -360px 720px; } }
+@keyframes cyBeam {
+    from { background-position: 0 -240px, 0 0; }
+    to { background-position: 0 110vh, 0 0; }
+}
+
+body.admin-mode .admin-panel {
+    background: rgba(6, 16, 26, 0.92);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    border-left: 4px solid #00e5ff;
+    box-shadow: 0 0 24px rgba(0, 229, 255, 0.12);
+}
+body.admin-mode .admin-panel-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #7ff3ff;
+}
+body.admin-mode .admin-panel-title::before {
+    content: 'root@admin:~$ ';
+    color: #4ade80;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+:is(body.admin-mode, #editModal, #loginModal) .btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 0;
+    border-radius: 0;
+    padding: 10px 16px;
+    background: #0b1b29;
+    color: #8be9fd;
+    box-shadow: inset 0 0 0 1px #1f6f86;
+    clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+:is(body.admin-mode, #editModal, #loginModal) .btn:hover {
+    background: #12344a;
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px #00e5ff, inset 0 0 16px rgba(0, 229, 255, 0.35);
+}
+:is(body.admin-mode, #editModal, #loginModal) .btn:active { transform: translateY(1px); }
+:is(body.admin-mode, #editModal, #loginModal) .btn-green {
+    background: #06281a;
+    color: #4ade80;
+    box-shadow: inset 0 0 0 1px #16a34a;
+}
+:is(body.admin-mode, #editModal, #loginModal) .btn-green:hover {
+    background: #0b3d27;
+    color: #b6ffd0;
+    box-shadow: inset 0 0 0 1px #4ade80, inset 0 0 16px rgba(74, 222, 128, 0.4);
+}
+:is(body.admin-mode, #editModal, #loginModal) .btn-red {
+    background: #2a0b10;
+    color: #ff6b81;
+    box-shadow: inset 0 0 0 1px #be123c;
+}
+:is(body.admin-mode, #editModal, #loginModal) .btn-red:hover {
+    background: #42101a;
+    color: #ffc2cc;
+    box-shadow: inset 0 0 0 1px #ff4d6d, inset 0 0 16px rgba(255, 77, 109, 0.4);
+}
+#loginModal .btn-dark {
+    background: #00e5ff;
+    color: #00131a;
+    box-shadow: none;
+}
+#loginModal .btn-dark:hover {
+    background: #6cf3ff;
+    color: #00131a;
+    box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.5);
+}
+body.admin-mode .admin-card-actions .btn { padding: 8px 6px; font-size: 11px; }
+
+#editModal, #loginModal {
+    background: rgba(1, 6, 10, 0.78);
+    backdrop-filter: blur(3px);
+}
+#editModal .modal-box, #loginModal .modal-box {
+    border-radius: 0;
+    background: linear-gradient(180deg, #0a1824 0%, #06101a 100%);
+    border: 1px solid rgba(0, 229, 255, 0.4);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(0, 229, 255, 0.12);
+    color: #cfeaf2;
+    font-family: 'JetBrains Mono', monospace;
+    scrollbar-width: thin;
+    scrollbar-color: #1f6f86 #050d15;
+}
+#editModal h2, #loginModal h2 {
+    font-family: 'Unbounded', Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #e6faff;
+}
+#editModal h2::before, #loginModal h2::before { content: '// '; color: #00e5ff; }
+#editModal .form-field label, #loginModal .form-field label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #7fb7c7;
+}
+#editModal .form-field label::before, #loginModal .form-field label::before { content: '> '; color: #00e5ff; }
+#editModal .form-field input,
+#editModal .form-field select,
+#loginModal .form-field input {
+    border: 1px solid #16415a;
+    border-radius: 0;
+    background: #050d15;
+    color: #e6faff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    padding: 8px 10px;
+    color-scheme: dark;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#editModal .form-field input:focus,
+#editModal .form-field select:focus,
+#loginModal .form-field input:focus {
+    border-color: #00e5ff;
+    box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.2);
+}
+#editModal .form-check { color: #9fd3e0; font-size: 12px; }
+#editModal .form-check input { accent-color: #00e5ff; }
+#loginModal .form-error { color: #ff6b81; font-family: 'JetBrains Mono', monospace; }
+
+.dropzone {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 84px;
+    padding: 10px 12px;
+    border: 1px dashed #1f6f86;
+    background:
+        repeating-linear-gradient(135deg, rgba(0, 229, 255, 0.05) 0 8px, transparent 8px 16px),
+        #050d15;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.dropzone:hover, .dropzone:focus-visible { border-color: #00e5ff; }
+.dropzone.over {
+    border-style: solid;
+    border-color: #4ade80;
+    box-shadow: inset 0 0 24px rgba(74, 222, 128, 0.28);
+    animation: dzPulse 0.9s ease-in-out infinite alternate;
+}
+.dropzone.error { border-color: #ff4d6d; }
+@keyframes dzPulse { to { box-shadow: inset 0 0 38px rgba(74, 222, 128, 0.5); } }
+
+.dz-thumb {
+    flex: 0 0 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #02070c;
+    border: 1px solid #16415a;
+}
+.dz-thumb span { font-size: 24px; color: #1f8fb0; }
+.dz-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.dz-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.dz-text b { font-size: 12px; letter-spacing: 0.5px; color: #e6faff; }
+.dz-text span { font-size: 11px; color: #7fb7c7; }
+.dz-text em {
+    font-style: normal;
+    font-size: 11px;
+    color: #4ade80;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.dropzone.error .dz-text em { color: #ff6b81; white-space: normal; }
+.dz-clear {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border: 1px solid #1f6f86;
+    background: #0b1b29;
+    color: #8be9fd;
+    font-size: 12px;
+    cursor: pointer;
+}
+.dz-clear:hover { border-color: #ff4d6d; color: #ff6b81; }
+
+@media (prefers-reduced-motion: reduce) {
+    body.admin-mode .tg-pattern,
+    body.admin-mode .tg-bg::after,
+    body.admin-mode .topbar h1::after,
+    .dropzone.over { animation: none; }
+}

@@ -41,99 +41,102 @@
     </div>
 
     <div class="contact-container">
+        <svg class="garland-bg" id="garlandBg" aria-hidden="true"></svg>
+
         <svg class="eva-logo" viewBox="0 0 320 160" role="img" aria-label="eva">
             <g transform="translate(-6 4)">
-                <path d="M62 36C66 14 92 6 116 12C112 34 90 46 62 36Z" fill="#9bd4ff" />
-                <path d="M70 34C84 26 98 20 110 15" fill="none" stroke="#050c1b" stroke-width="2" stroke-linecap="round"
-                    opacity=".55" />
+                <path d="M62 36C66 14 92 6 116 12C112 34 90 46 62 36Z" fill="#6cc04a" />
+                <path d="M70 34C84 26 98 20 110 15" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"
+                    opacity=".7" />
             </g>
             <text x="124" y="122" text-anchor="end" font-family="'Baloo 2','Arial Black',sans-serif" font-weight="800"
-                font-size="140" fill="#2f80ed">e</text>
+                font-size="140" fill="#f58220">e</text>
             <text x="118" y="122" text-anchor="start" font-family="'Baloo 2','Arial Black',sans-serif" font-weight="800"
-                font-size="140" fill="#8fd3ff">va</text>
-            <path d="M40 134Q160 158 282 122Q160 144 40 134Z" fill="#2f80ed" />
+                font-size="140" fill="#7ac143">va</text>
+            <path d="M40 134Q160 158 282 122Q160 144 40 134Z" fill="#f58220" />
         </svg>
 
-        <svg class="garland" viewBox="0 0 800 64" aria-hidden="true">
-            <style>
-                .a1 {
-                    animation: tw 2.6s ease-in-out infinite
+        <p class="note">Educational project, not affiliated with the EVA network</p>
+        <svg class="garland-bg" id="garlandBg" aria-hidden="true"></svg>
+        <style>
+            .a1 {
+                animation: tw 2.6s ease-in-out infinite
+            }
+
+            .a2 {
+                animation: tw 2.6s ease-in-out .9s infinite
+            }
+
+            .a3 {
+                animation: tw 2.6s ease-in-out 1.7s infinite
+            }
+
+            @keyframes tw {
+
+                0%,
+                100% {
+                    opacity: 1
                 }
 
-                .a2 {
-                    animation: tw 2.6s ease-in-out .9s infinite
+                50% {
+                    opacity: .4
                 }
+            }
 
+            @media (prefers-reduced-motion: reduce) {
+
+                .a1,
+                .a2,
                 .a3 {
-                    animation: tw 2.6s ease-in-out 1.7s infinite
+                    animation: none
                 }
+            }
+        </style>
+        <defs>
+            <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="3" result="b" />
+                <feMerge>
+                    <feMergeNode in="b" />
+                    <feMergeNode in="b" />
+                    <feMergeNode in="SourceGraphic" />
+                </feMerge>
+            </filter>
 
-                @keyframes tw {
+            <g id="bulb">
+                <rect x="-2.8" y="-1" width="5.6" height="5.5" rx="1.2" fill="#6b86a6" />
+                <path d="M-4.4 4.5C-7 13 -2.6 19 0 19C2.6 19 7 13 4.4 4.5Z" />
+                <ellipse cx="-1.5" cy="10" rx="1" ry="2.8" fill="#fff" opacity=".6" />
+            </g>
 
-                    0%,
-                    100% {
-                        opacity: 1
-                    }
-
-                    50% {
-                        opacity: .4
-                    }
-                }
-
-                @media (prefers-reduced-motion: reduce) {
-
-                    .a1,
-                    .a2,
-                    .a3 {
-                        animation: none
-                    }
-                }
-            </style>
-            <defs>
-                <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
-                    <feGaussianBlur stdDeviation="3" result="b" />
-                    <feMerge>
-                        <feMergeNode in="b" />
-                        <feMergeNode in="b" />
-                        <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                </filter>
-
-                <g id="bulb">
-                    <rect x="-2.8" y="-1" width="5.6" height="5.5" rx="1.2" fill="#6b86a6" />
-                    <path d="M-4.4 4.5C-7 13 -2.6 19 0 19C2.6 19 7 13 4.4 4.5Z" />
-                    <ellipse cx="-1.5" cy="10" rx="1" ry="2.8" fill="#fff" opacity=".6" />
+            <g id="swagA">
+                <path d="M0 8Q50 48 100 8" fill="none" stroke="#7fb4e6" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="0" cy="8" r="2.8" fill="#cfe8ff" />
+                <g filter="url(#glow)">
+                    <use href="#bulb" transform="translate(20 20.8) scale(1.3)" fill="#ffd36b" class="a1" />
+                    <use href="#bulb" transform="translate(50 28) scale(1.3)" fill="#ff6f7d" class="a2" />
+                    <use href="#bulb" transform="translate(80 20.8) scale(1.3)" fill="#7fd1ff" class="a3" />
                 </g>
-
-                <g id="swagA">
-                    <path d="M0 8Q50 48 100 8" fill="none" stroke="#7fb4e6" stroke-width="1.8" stroke-linecap="round" />
-                    <circle cx="0" cy="8" r="2.8" fill="#cfe8ff" />
-                    <g filter="url(#glow)">
-                        <use href="#bulb" transform="translate(20 20.8) scale(1.3)" fill="#ffd36b" class="a1" />
-                        <use href="#bulb" transform="translate(50 28) scale(1.3)" fill="#ff6f7d" class="a2" />
-                        <use href="#bulb" transform="translate(80 20.8) scale(1.3)" fill="#7fd1ff" class="a3" />
-                    </g>
+            </g>
+            <g id="swagB">
+                <path d="M0 8Q50 48 100 8" fill="none" stroke="#7fb4e6" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="0" cy="8" r="2.8" fill="#cfe8ff" />
+                <g filter="url(#glow)">
+                    <use href="#bulb" transform="translate(20 20.8) scale(1.3)" fill="#8be9a8" class="a3" />
+                    <use href="#bulb" transform="translate(50 28) scale(1.3)" fill="#ffd36b" class="a1" />
+                    <use href="#bulb" transform="translate(80 20.8) scale(1.3)" fill="#ff6f7d" class="a2" />
                 </g>
-                <g id="swagB">
-                    <path d="M0 8Q50 48 100 8" fill="none" stroke="#7fb4e6" stroke-width="1.8" stroke-linecap="round" />
-                    <circle cx="0" cy="8" r="2.8" fill="#cfe8ff" />
-                    <g filter="url(#glow)">
-                        <use href="#bulb" transform="translate(20 20.8) scale(1.3)" fill="#8be9a8" class="a3" />
-                        <use href="#bulb" transform="translate(50 28) scale(1.3)" fill="#ffd36b" class="a1" />
-                        <use href="#bulb" transform="translate(80 20.8) scale(1.3)" fill="#ff6f7d" class="a2" />
-                    </g>
-                </g>
-            </defs>
+            </g>
+        </defs>
 
-            <use href="#swagA" x="0" />
-            <use href="#swagB" x="100" />
-            <use href="#swagA" x="200" />
-            <use href="#swagB" x="300" />
-            <use href="#swagA" x="400" />
-            <use href="#swagB" x="500" />
-            <use href="#swagA" x="600" />
-            <use href="#swagB" x="700" />
-            <circle cx="800" cy="8" r="2.8" fill="#cfe8ff" />
+        <use href="#swagA" x="0" />
+        <use href="#swagB" x="100" />
+        <use href="#swagA" x="200" />
+        <use href="#swagB" x="300" />
+        <use href="#swagA" x="400" />
+        <use href="#swagB" x="500" />
+        <use href="#swagA" x="600" />
+        <use href="#swagB" x="700" />
+        <circle cx="800" cy="8" r="2.8" fill="#cfe8ff" />
         </svg>
 
         <p class="note">Educational project, not affiliated with the EVA network</p>
@@ -778,6 +781,7 @@
             }
         });
     </script>
+    <script src="garland.js"></script>
 </body>
 
 </html>

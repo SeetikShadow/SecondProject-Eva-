@@ -23,28 +23,28 @@ const ADMIN_PASSWORD = "1234567890";
 
 const INITIAL_ITEMS = [
     {
-        id: 1, brand: "BISTRUP", title: "Стілець обідній BISTRUP оливковий дуб", price: 60, oldPrice: 100, discount: "-40%", tag: "Новинка", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image.png", featured: false, favorite: false
+        id: 1, brand: "VILSBY", title: "Диван-ліжко VILSBY 2-місний світлий", price: 270, oldPrice: 900, discount: "-70%", tag: "Чудова пропозиція", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-6.png", featured: false, favorite: false
     },
     {
-        id: 2, brand: "NYRESTAAR", title: "Килим NYRESTAAR 80x150 см чорний", price: 60, oldPrice: 100, discount: "-40%", tag: "Чудова пропозиція", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-1.png", featured: false, favorite: false
+        id: 2, brand: "THORUP", title: "Комод THORUP дуб", price: 192, oldPrice: 480, discount: "-60%", tag: "Чудова пропозиція", rating: 4, delivery: "Доставка", stock: "В наявності", image: "image/image-3.png", featured: false, favorite: false
     },
     {
-        id: 3, brand: "BISTRUP", title: "Стілець обідній BISTRUP коричневий дуб", price: 60, oldPrice: 100, discount: "", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-2.png", featured: false, favorite: false
+        id: 3, brand: "NYRESTAAR", title: "Килим NYRESTAAR 80x150 см чорний", price: 90, oldPrice: 120, discount: "-25%", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-1.png", featured: false, favorite: false
     },
     {
-        id: 4, brand: "THORUP", title: "Комод THORUP дуб", price: 60, oldPrice: 100, discount: "-40%", tag: "Новинка", rating: 4, delivery: "Доставка", stock: "В наявності", image: "image/image-3.png", featured: false, favorite: false
+        id: 4, brand: "BISTRUP", title: "Стілець обідній BISTRUP оливковий дуб", price: 60, oldPrice: null, discount: "", tag: "Новинка", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image.png", featured: false, favorite: false
     },
     {
-        id: 5, brand: "FLAIS", title: "Лампа настільна ALL-IN-ONE біла тепле світло", price: 60, oldPrice: 100, discount: "-40%", tag: "Новинка", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-4.png", featured: false, favorite: false
+        id: 5, brand: "BISTRUP", title: "Стілець обідній BISTRUP коричневий дуб", price: 57, oldPrice: 60, discount: "-5%", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-2.png", featured: false, favorite: false
     },
     {
-        id: 6, brand: "FLAEDSTJERNE", title: "Подушка FLAEDSTJERNE 50x50 см пісочний", price: 60, oldPrice: 100, discount: "", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-5.png", featured: true, favorite: false
+        id: 6, brand: "FLAIS", title: "Лампа настільна ALL-IN-ONE біла тепле світло", price: 45, oldPrice: 50, discount: "-10%", tag: "Новинка", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-4.png", featured: false, favorite: false
     },
     {
-        id: 7, brand: "VILSBY", title: "Диван-ліжко VILSBY 2-місний світлий", price: 60, oldPrice: 100, discount: "-40%", tag: "Новинка", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-6.png", featured: false, favorite: false
+        id: 7, brand: "FLAEDSTJERNE", title: "Подушка FLAEDSTJERNE 50x50 см пісочний", price: 25, oldPrice: null, discount: "", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-5.png", featured: true, favorite: false
     },
     {
-        id: 8, brand: "BISTRUP", title: "Стілець обідній BISTRUP оливковий дуб", price: 60, oldPrice: 100, discount: "-40%", tag: "Новинка", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-7.png", featured: false, favorite: false
+        id: 8, brand: "BISTRUP", title: "Стілець обідній BISTRUP оливковий дуб", price: 60, oldPrice: null, discount: "", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-7.png", featured: false, favorite: false
     }
 ];
 
@@ -176,7 +176,7 @@ function renderStars(item) {
 }
 
 function syncAdminState() {
-     document.body.classList.toggle("admin-mode", isAdminMode);
+    document.body.classList.toggle("admin-mode", isAdminMode);
     if (isAdminMode) {
         openLoginBtn.classList.add("hidden");
         logoutBtn.classList.remove("hidden");

@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru">
-<link rel="stylesheet" href="shop.css">
 
 <head>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap">
+  <link rel="stylesheet" href="shop.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="extra.css">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Каталог товаров</title>
@@ -487,6 +490,53 @@
     </form>
   </div>
 
+  <footer class="eva-footer" id="evaFooter">
+    <div class="ef-top">
+      <div class="ef-brand">
+        <div class="ef-logo"><span class="e">e</span><span class="va">va</span></div>
+        <div class="ef-name">Ева · красота и уход</div>
+        <p>Помады, тушь, парфюмерия и подарки к празднику. Учебный проект, не является сайтом сети ЕВА.</p>
+        <div class="ef-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Telegram">TG</a>
+          <a href="#" aria-label="TikTok">TT</a>
+          <a href="#" aria-label="YouTube">YT</a>
+        </div>
+      </div>
+
+      <nav class="ef-col" aria-label="Покупателям">
+        <h4>Покупателям</h4>
+        <a href="#">Каталог</a>
+        <a href="#">Доставка и оплата</a>
+        <a href="#">Возврат товара</a>
+        <a href="#">Акции</a>
+      </nav>
+
+      <nav class="ef-col" aria-label="Компания">
+        <h4>Компания</h4>
+        <a href="#">О нас</a>
+        <a href="#">Магазины</a>
+        <a href="#">Вакансии</a>
+        <a href="#">Контакты</a>
+      </nav>
+
+      <form class="ef-news" id="footerNews">
+        <h4>Новинки на почту</h4>
+        <p>Скидки и новые поступления раз в неделю.</p>
+        <div class="ef-row">
+          <input type="email" id="footerEmail" placeholder="your@email.com" required>
+          <button type="submit">Подписаться</button>
+        </div>
+        <div class="ef-msg" id="footerMsg"></div>
+      </form>
+    </div>
+
+    <div class="ef-bottom">
+      <span>© <span id="footerYear"></span> Учебный проект</span>
+      <button type="button" id="toTop">↑ Наверх</button>
+    </div>
+  </footer>
+
   <div id="editModal" class="modal-bg hidden">
     <form id="editForm" class="modal-box">
       <h2 id="editModalTitle">Карточка товара</h2>
@@ -552,6 +602,9 @@
 
   <script src="kwakwa.js"></script>
   <script src="shop.js"></script>
+  <script src="promo.js"></script>
+  <script src="extra.js"></script>
+  <script src="theme.js"></script>
 </body>
 
 </html>
