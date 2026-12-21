@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="eva-logo" viewBox="0 0 320 160" role="img" aria-label="eva">
+            <g transform="translate(-6 4)">
+                <path d="M62 36C66 14 92 6 116 12C112 34 90 46 62 36Z" fill="#6cc04a" />
+                <path d="M70 34C84 26 98 20 110 15" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"
+                    opacity=".7" />
+            </g>
+            <text x="124" y="122" text-anchor="end" font-family="'Baloo 2','Arial Black',sans-serif" font-weight="800"
+                font-size="140" fill="#f58220">e</text>
+            <text x="118" y="122" text-anchor="start" font-family="'Baloo 2','Arial Black',sans-serif" font-weight="800"
+                font-size="140" fill="#7ac143">va</text>
+            <path d="M40 134Q160 158 282 122Q160 144 40 134Z" fill="#f58220" />
+        </svg>

@@ -1,0 +1,699 @@
+body.admin-mode {
+    background: #f5f7f4;
+    color: #20332d;
+    padding: 0;
+    --edge: #e2e7e2
+}
+
+.adminName,
+.admin-mode :is(.tg-bg, .promo, .strip, #catalogGrid, .eva-footer, header h1) {
+    display: none
+}
+
+.admin-mode .adminName {
+    display: block;
+    font-size: 16px
+}
+
+.admin-mode header.topbar {
+    margin: 0;
+    max-width: none;
+    padding: 16px 4%;
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px solid var(--edge);
+    box-shadow: none
+}
+
+.admin-mode main.page {
+    margin: 0 auto;
+    padding: 0;
+    max-width: 1500px
+}
+
+#adminPanel {
+    display: grid;
+    grid-template-columns: 218px minmax(0, 1fr);
+    min-height: calc(100vh - 70px);
+    font-size: 14px
+}
+
+#adminPanel aside {
+    background: white;
+    padding: 24px 16px;
+    border-right: 1px solid var(--edge)
+}
+
+aside img {
+    width: 110px;
+    display: block;
+    margin: 0 0 36px 4px
+}
+
+aside small {
+    display: block;
+    color: #69776f;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 0 12px 14px
+}
+
+:is(#adminPanel, #confirmAction, #editModal, #loginModal) button,
+#logoutBtn {
+    border: 1px solid #dce3dc;
+    background: white;
+    color: #294335;
+    border-radius: 9px;
+    padding: 10px 14px;
+    font: 600 13px Arial;
+    cursor: pointer
+}
+
+#filters button {
+    width: 100%;
+    text-align: left;
+    border: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    margin: 3px 0
+}
+
+#filters button::before,
+.operations button:last-child::before {
+    content: "";
+    display: block;
+    background: currentColor;
+    width: 17px;
+    height: 17px;
+    mask: var(--icon) center/contain no-repeat
+}
+
+#filters button[aria-pressed=true] {
+    background: #e8f6de;
+    color: #376821
+}
+
+#adminPanel button:hover,
+#logoutBtn:hover {
+    background: #f0f4ec
+}
+
+#adminPanel #resetCardsBtn {
+    color: #b53d32;
+    margin-top: 36px;
+    width: 100%
+}
+
+.desk {
+    padding: 32px clamp(18px, 3vw, 50px);
+    min-width: 0
+}
+
+.deskTitle,
+.tools,
+.identity,
+.operations,
+.dropzone {
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.deskTitle,
+.tools {
+    justify-content: space-between
+}
+
+.deskTitle h2 {
+    font-size: 30px;
+    letter-spacing: -1px
+}
+
+#adminPanel .primary,
+#editForm .btn-green,
+#loginForm .btn-dark,
+.ef-row button {
+    background: #ff862e;
+    color: #301904;
+    border: none;
+    padding: 13px 18px
+}
+
+#adminPanel .primary:hover,
+#editForm .btn-green:hover,
+#loginForm .btn-dark:hover {
+    background: #ffa450
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0
+}
+
+.metrics div,
+.inventory {
+    background: white;
+    border: 1px solid var(--edge);
+    border-radius: 15px;
+    overflow: hidden
+}
+
+.metrics div {
+    padding: 20px;
+    color: #56675e;
+    position: relative
+}
+
+.metrics strong {
+    display: block;
+    font-size: 29px;
+    margin-top: 8px;
+    color: #20332d
+}
+
+.metrics div::after {
+    content: "";
+    position: absolute;
+    right: 18px;
+    top: 26px;
+    width: 46px;
+    height: 46px;
+    background: var(--icon) center/23px no-repeat #e8f6de;
+    border-radius: 14px
+}
+
+.metrics div:nth-child(2)::after {
+    background-color: #ffecd8
+}
+
+.metrics div:nth-child(3)::after {
+    background-color: #eeeafd
+}
+
+.tools {
+    padding: 18px
+}
+
+.tools input,
+.tools select,
+:is(#loginForm, #editForm) :is(input, select) {
+    padding: 11px 12px;
+    border-radius: 9px;
+    border: 1px solid #d7dfd9;
+    min-width: 0;
+    color: #24362c;
+    background: white;
+    font-size: 14px
+}
+
+.tools input {
+    width: min(400px, 65%)
+}
+
+.tools select {
+    cursor: pointer
+}
+
+.line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 10% 10% 10% 145px;
+    gap: 10px;
+    align-items: center;
+    border-top: 1px solid var(--edge);
+    padding: 14px 20px
+}
+
+.labels,
+#found {
+    font-size: 13px;
+    color: #586960;
+    background: #f8faf8
+}
+
+#found {
+    padding: 15px 20px;
+    border-top: 1px solid var(--edge)
+}
+
+.labels span:last-child {
+    text-align: right
+}
+
+.productLine:hover {
+    background: #fcfdf9
+}
+
+.identity img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    border-radius: 10px
+}
+
+.identity div {
+    overflow-wrap: anywhere
+}
+
+.identity b {
+    font-size: 12px;
+    letter-spacing: .5px
+}
+
+.identity p {
+    margin-top: 4px;
+    line-height: 1.4;
+    color: #57645c
+}
+
+.line i {
+    font: 600 12px Arial;
+    color: #a64510;
+    background: #fff0e4;
+    padding: 5px 8px;
+    border-radius: 7px
+}
+
+.score {
+    color: #895510
+}
+
+.operations {
+    justify-content: end;
+    gap: 6px
+}
+
+.operations button:last-child {
+    padding: 9px;
+    color: #bf493c
+}
+
+#adminPanel .operations button:last-child:hover {
+    background: #ffefed
+}
+
+#loginModal,
+#editModal {
+    background: #11231d73;
+    backdrop-filter: blur(5px);
+    z-index: 1500
+}
+
+#loginForm,
+#editForm,
+#confirmAction {
+    padding: 26px;
+    border: none;
+    background: white;
+    color: #21332a;
+    border-radius: 18px;
+    gap: 16px;
+    box-shadow: 0 20px 70px #13221a24
+}
+
+#loginForm {
+    max-width: 390px
+}
+
+#editForm {
+    max-width: 680px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+}
+
+#editForm :is(h2, .modal-footer, .form-check, .form-field:has(#editImgFile)) {
+    grid-column: 1/-1
+}
+
+#editForm .form-field {
+    min-width: 0
+}
+
+.dropzone {
+    padding: 14px;
+    border: 2px dashed #bdcdbc;
+    border-radius: 12px;
+    cursor: pointer
+}
+
+.dropzone.over,
+.dropzone:hover {
+    background: #f4faed
+}
+
+.dz-text {
+    min-width: 0;
+    font-size: 13px
+}
+
+.dz-text span,
+.dz-text em {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    overflow-wrap: anywhere
+}
+
+.dz-thumb img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain
+}
+
+.dz-thumb span {
+    font-size: 24px
+}
+
+.dz-clear {
+    margin-left: auto
+}
+
+.dropzone.error {
+    color: #ad281d
+}
+
+#confirmAction {
+    margin: auto;
+    width: min(420px, 92%)
+}
+
+#confirmAction::backdrop {
+    background: #14251f88
+}
+
+#confirmAction p {
+    margin: 16px 0 24px;
+    overflow-wrap: anywhere
+}
+
+#confirmAction #agree {
+    background: #b43325;
+    color: white
+}
+
+#notice:not(:empty) {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #20392e;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 12px;
+    z-index: 3000
+}
+
+body:has(:is(#editModal, #loginModal):not(.hidden)) {
+    overflow: hidden
+}
+
+#evaFooter {
+    background: #fff;
+    border: 0;
+    border-radius: 18px;
+    box-shadow: inset 0 5px 0 #7ac143, 0 12px 34px #00000059;
+    color: #475569
+}
+
+#evaFooter .ef-top {
+    grid-template-columns: 1.2fr .85fr .85fr 1.5fr;
+    gap: 26px
+}
+
+#evaFooter h4 {
+    margin-bottom: 15px;
+    color: #14213d;
+    font-size: 15px
+}
+
+.ef-brand img {
+    margin: -8px 0 6px -10px
+}
+
+#evaFooter .ef-brand p {
+    color: #475569;
+    opacity: 1
+}
+
+#evaFooter .ef-social {
+    display: grid;
+    gap: 9px
+}
+
+#evaFooter .ef-social a {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    width: fit-content;
+    height: auto;
+    background: none;
+    font: 14px Arial
+}
+
+#evaFooter a {
+    color: #334155
+}
+
+#evaFooter a:hover {
+    color: #e8710a;
+    transform: none;
+    padding: 0
+}
+
+.ef-social svg {
+    width: 18px;
+    height: 18px
+}
+
+#evaFooter .soc-ig svg {
+    color: #e1306c
+}
+
+#evaFooter .soc-tg svg {
+    color: #229ed9
+}
+
+#evaFooter .soc-tt svg {
+    color: #111827
+}
+
+#evaFooter .soc-yt svg {
+    color: #ff0000
+}
+
+#evaFooter .soc-yt svg path {
+    fill: #fff
+}
+
+#evaFooter .ef-row input {
+    background: #f1f5f9;
+    border-color: #d6dbe3;
+    color: #14213d
+}
+
+#evaFooter .ef-row input::placeholder {
+    color: #8795a8
+}
+
+#evaFooter .ef-row input:focus {
+    border-color: #7ac143
+}
+
+#evaFooter .ef-msg {
+    color: #15803d
+}
+
+#evaFooter .ef-bottom {
+    border-top-color: #e5e9f0;
+    color: #64748b;
+    opacity: 1
+}
+
+#evaFooter .ef-bottom button {
+    border-color: #cbd5e1;
+    color: #334155
+}
+
+#evaFooter .ef-bottom button:hover {
+    background: #f1f5f9
+}
+
+@media(max-width:1050px) {
+    #adminPanel {
+        display: block
+    }
+
+    #adminPanel aside,
+    #filters {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: wrap
+    }
+
+    #adminPanel aside {
+        padding: 8px 18px
+    }
+
+    aside img {
+        width: 74px;
+        margin: 0 12px 0 0
+    }
+
+    aside small {
+        display: none
+    }
+
+    #filters button,
+    #adminPanel #resetCardsBtn {
+        width: auto;
+        margin: 0;
+        padding: 10px
+    }
+
+    #adminPanel #resetCardsBtn {
+        margin-left: auto
+    }
+
+    #evaFooter .ef-top {
+        grid-template-columns: 1fr 1fr
+    }
+}
+
+@media(max-width:760px) {
+    .admin-mode .adminName {
+        font-size: 14px
+    }
+
+    #adminPanel aside {
+        padding: 10px 12px
+    }
+
+    #filters {
+        order: 3;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr
+    }
+
+    #filters button {
+        width: 100%;
+        font-size: 12px;
+        gap: 6px
+    }
+
+    .desk {
+        padding: 20px 10px
+    }
+
+    .deskTitle h2 {
+        font-size: 23px
+    }
+
+    .metrics {
+        gap: 6px;
+        margin: 16px 0
+    }
+
+    .metrics div {
+        padding: 12px 7px;
+        font-size: 11px
+    }
+
+    .metrics div::after,
+    .labels {
+        display: none
+    }
+
+    .metrics strong {
+        font-size: 23px
+    }
+
+    .tools {
+        padding: 12px;
+        flex-direction: column;
+        align-items: stretch
+    }
+
+    .tools input {
+        width: 100%
+    }
+
+    .productLine {
+        grid-template-columns: auto auto 1fr;
+        gap: 14px;
+        padding: 15px
+    }
+
+    .identity {
+        grid-column: 1/-1
+    }
+
+    .operations {
+        grid-column: 1/-1;
+        justify-content: start
+    }
+
+    .operations button:first-child {
+        flex: 1
+    }
+
+    #editForm {
+        grid-template-columns: 1fr;
+        padding: 16px
+    }
+
+    #evaFooter {
+        padding: 24px 18px
+    }
+
+    #evaFooter .ef-top {
+        grid-template-columns: 1fr
+    }
+
+    #evaFooter .ef-social {
+        grid-template-columns: 1fr 1fr
+    }
+
+    #evaFooter .ef-row {
+        flex-direction: column
+    }
+
+    #evaFooter .ef-bottom {
+        font-size: 12px;
+        gap: 6px
+    }
+}
+
+#filters button:nth-child(1),
+.metrics div:nth-child(1) {
+    --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%203h7v7H3zM14%203h7v7h-7zM3%2014h7v7H3zM14%2014h7v7h-7z%22%20fill%3D%22none%22%20stroke%3D%22%2334473c%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E")
+}
+
+#filters button:nth-child(2),
+.metrics div:nth-child(2) {
+    --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%2019L19%205M9%206a3%203%200%201%201-6%200%203%203%200%201%201%206%200M21%2018a3%203%200%201%201-6%200%203%203%200%201%201%206%200%22%20fill%3D%22none%22%20stroke%3D%22%2334473c%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E")
+}
+
+#filters button:nth-child(3) {
+    --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202l3%207%207%203-7%203-3%207-3-7-7-3%207-3z%22%20fill%3D%22none%22%20stroke%3D%22%2334473c%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E")
+}
+
+#filters button:nth-child(4) {
+    --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202l3%207%207%201-5%205%201%207-6-4-6%204%201-7-5-5%207-1z%22%20fill%3D%22none%22%20stroke%3D%22%2334473c%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E")
+}
+
+.operations button:last-child {
+    --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%206h18M6%206l1%2015h10l1-15M9%206V3h6v3M10%2010v7m4-7v7%22%20fill%3D%22none%22%20stroke%3D%22%2334473c%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E")
+}
+
+.metrics div:nth-child(3) {
+    --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%203h10l9%209-10%2010-9-9zM8%208h.1%22%20fill%3D%22none%22%20stroke%3D%22%2334473c%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E")
+}
+
+body.admin-mode::after {
+    display: none
+}
