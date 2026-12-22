@@ -153,3 +153,13 @@ html[data-theme] body .tg-pattern {
 html[data-theme="light"] body .tg-pattern {
     opacity: .85 !important
 }
+
+.product-card .img-box img {
+    mix-blend-mode: multiply;
+    filter: brightness(1.05);
+}
+
+.product-card:nth-child(5) .img-box img {
+    object-fit: contain;
+    transform: scale(.72);
+}

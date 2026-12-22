@@ -16,30 +16,28 @@ class Card {
     }
 }
 
-const STORAGE_KEY = "catalog_cards_v6";
+const STORAGE_KEY = "catalog_cards_v7";
 const ADMIN_SESSION_KEY = "catalog_admin_active";
 const ADMIN_USER = "admin228";
 const ADMIN_PASSWORD = "1234567890";
 
-// Ссылки на фото товаров: вставь прямую ссылку на картинку (https://...jpg/png/webp).
-// Если поле пустое, берётся локальный файл из папки image.
 const PHOTOS = {
     1: "https://u.makeup.com.ua/600x600/dfd80ghsqqnl.jpg",
     2: "https://u.makeup.com.ua/600x600/7ruofjzurtlu.jpg",
     3: "https://www.maybelline.com/-/media/project/loreal/brand-sites/mny/americas/us/lips-makeup/lipstick/made-for-all/maybelline-lipstick-color-sensational-made-for-all-ruby-for-you-041554564853-o.jpg?rev=9b9e4b0535c94472a0726d91ed3d31b0&cx=0&cy=0&cw=760&ch=1130&hash=E74CFA97EF2F7CCDFA789885CB8BA8C4",
     4: "https://u.makeup.com.ua/600x600/crd4tc8z0i4s.jpg",
-    5: "https://assets.beiersdorf.com/-/media/images/8/d/4/2/5ad8692e386b4e83950442c47c6d0c4d-web_1010x1180_transparent_png.png?mh=1200&mw=1200&ctx=GH&rx=0&ry=325&rw=1009&rh=528&hash=6ABF3FF02EF83FF63F71F8CBB4E00122",
+    5: "https://assets.beiersdorf.com/-/media/images/b/2/3/e/6d77ed06da1149fa98d13e90a7c7dd55-web_1010x1180_transparent_png.png?mh=1200&mw=1200",
     6: "https://cloudinary.images-iherb.com/image/upload/f_auto,q_auto:eco/images/gnr/gnr45450/l/20.jpg",
-    7: "https://whitelabel.dior.com/dw/image/v2/BJSW_PRD/on/demandware.static/-/Sites-pcd-whitelabel-master/default/dw22308ce8/Y1000110/Y1000110_E000001754_E01_GHC.jpg?sw=700&sh=700",
-    8: "https://img01.ztat.net/article/spp-media-p1/0253a96f37994f1cb566b6f240ebc8d0/a820445a02414993a22b970d0fd3f215.jpg?imwidth=800&filter=packshot",
-    9: "https://www.dior.com/uk_ua/beauty/products/sauvage-eau-de-parfum-Y0785220.html",
-    10: "https://rozetka.com.ua/ua/parfumirovannaa-voda-chanel-bleu-de-chanel/g53178075/",
-    11: "https://www.cleanpng.com/png-perfume-versace-men-eau-de-toilette-fashion-vesace-zyck7e/",
-    12: "https://www.cleanpng.com/png-perfume-eau-de-toilette-hugo-boss-deodorant-afters-juh3s1/",
-    13: "https://epicentrk.ua/shop/mplc-stanok-dla-golinna-colovicij-gillette-fusion5-ta-4-zminni-kartridzi-cornij-1f0d5003-38ae-68d2-97b7-9500647bf831.html",
-    14: "https://eva.ua/pr12335/",
-    15: "https://www.loreal-paris.ua/gel-dlya-vmyvannya/hidra-energetyk",
-    16: "https://www.watsons.ua/ru/telo/sredstva-dlya-britya/sredstva-posle-britya/balzam-posle-britya-nivea-men-100-ml-uspokaivaushiy-dlya-chuvstvitelnoy-kozhi-bez-soderzhaniya-spirta-100-ml/p/BP_270310"
+    7: "https://i.makeup.uk/600x600/ehdvaunaursk.jpg",
+    8: "https://lyko.com/globalassets/product-images/essie-nail-lacquer-312-spin-the-bottle-1103-300-0141_1.jpg?ref=BC28D752D2&w=800&h=800&quality=75",
+    9: "https://u.makeup.com.ua/600x600/fwlld9jaobzt.jpg",
+    10: "https://content2.rozetka.com.ua/goods/images/big/612431935.jpg",
+    11: "https://nearstore.com/cdn/shop/files/FXP498150_1200x1200.jpg?v=1762198273",
+    12: "https://nearstore.com/cdn/shop/files/IMG-2376_1200x1200.jpg?v=1754341135",
+    13: "https://cdn.27.ua/sc--media--prod/default/09/d7/96/09d796b5-7a6e-4a27-bb9f-8a0c97a72447.png",
+    14: "https://i.moyo.ua/img/products/5246/25_600.jpg?1749469529",
+    15: "https://i.moyo.ua/img/products/6634/96_600.jpg?1753858194",
+    16: "https://www.watsons.ua/medias/sys_master/front-prd/front-prd/9392164339742/-Nivea-Men-100-100-BP-270310.jpg"
 };
 
 const INITIAL_ITEMS = [
@@ -345,6 +343,10 @@ function renderCatalog() {
         const img = document.createElement("img");
         img.src = item.image;
         img.alt = item.title;
+        img.referrerPolicy = "no-referrer";
+        img.addEventListener("error", () => {
+            if (!img.src.endsWith("icons/box.svg")) img.src = "icons/box.svg";
+        });
         imgBox.appendChild(img);
 
         const badgesRow = document.createElement("div");
