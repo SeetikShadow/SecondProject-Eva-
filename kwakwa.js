@@ -16,7 +16,7 @@ class Card {
     }
 }
 
-const STORAGE_KEY = "catalog_cards_v7";
+const STORAGE_KEY = "catalog_cards_v8";
 const ADMIN_SESSION_KEY = "catalog_admin_active";
 const ADMIN_USER = "admin228";
 const ADMIN_PASSWORD = "1234567890";
@@ -345,6 +345,13 @@ function renderCatalog() {
         img.alt = item.title;
         img.referrerPolicy = "no-referrer";
         img.addEventListener("error", () => {
+            // 1-я попытка: загрузить фото через прокси-сервис (обходит блокировку чужих сайтов)
+            if (!img.dataset.proxied && /^https?:/.test(item.image)) {
+                img.dataset.proxied = "1";
+                img.src = "https://wsrv.nl/?url=" + encodeURIComponent(item.image) + "&w=600&h=600&fit=contain";
+                return;
+            }
+            // 2-я попытка: заглушка
             if (!img.src.endsWith("icons/box.svg")) img.src = "icons/box.svg";
         });
         imgBox.appendChild(img);
