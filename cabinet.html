@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет</title>
+  <script src="site-theme.js"></script>
+  <link rel="stylesheet" href="cabinet.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <strong class="title">Личный кабинет</strong>
+    <div class="top-actions">
+      <span class="chip" id="chip"><span class="ava" id="chipAva"></span><span id="chipName"></span></span>
+      <a class="btn" href="main.html">← В каталог</a>
+    </div>
+  </header>
+
+  <main id="cabinet">
+    <aside>
+      <img src="eva.svg" alt="EVA">
+      <small>Кабинет</small>
+      <nav id="tabs" aria-label="Разделы кабинета">
+        <button data-tab="accounts" aria-pressed="true">Аккаунты</button>
+        <button data-tab="settings" aria-pressed="false">Настройки</button>
+        <button data-tab="theme" aria-pressed="false">Оформление</button>
+        <button data-tab="privacy" aria-pressed="false">Конфиденциальность</button>
+      </nav>
+    </aside>
+
+    <div class="desk">
+      <section data-panel="accounts">
+        <div class="deskTitle">
+          <h2>Аккаунты</h2>
+          <button class="primary" id="addAccountBtn">＋ Добавить аккаунт</button>
+        </div>
+        <p class="lead">Выберите, под каким аккаунтом вы сейчас пользуетесь магазином. Данные хранятся только в этом
+          браузере.</p>
+        <div class="metrics">
+          <div>Аккаунтов<strong id="mCount"></strong></div>
+          <div>Активный<strong id="mActive"></strong></div>
+          <div>Политика<strong id="mPrivacy"></strong></div>
+        </div>
+        <div class="box" id="accountList"></div>
+      </section>
+
+      <section data-panel="settings" hidden>
+        <div class="deskTitle">
+          <h2>Настройки</h2>
+        </div>
+        <p class="lead">Профиль активного аккаунта: <b id="settingsFor"></b></p>
+        <form class="box pad form" id="settingsForm">
+          <div class="field"><label for="sName">Имя</label><input id="sName" required maxlength="40"></div>
+          <div class="field"><label for="sEmail">Почта</label><input id="sEmail" type="email"
+              placeholder="your@email.com"></div>
+          <div class="field"><label for="sPhone">Телефон</label><input id="sPhone" type="tel" placeholder="+380…"></div>
+          <div class="field"><label for="sCity">Город</label><input id="sCity" maxlength="40"></div>
+          <div class="checks">
+            <label><input type="checkbox" id="nPromo"> Сообщать об акциях и скидках</label>
+            <label><input type="checkbox" id="nOrders"> Сообщать о статусе заказов</label>
+          </div>
+          <div class="actions"><button type="submit" class="primary">Сохранить</button></div>
+        </form>
+      </section>
+
+      <section data-panel="theme" hidden>
+        <div class="deskTitle">
+          <h2>Оформление</h2>
+        </div>
+        <p class="lead">Тема применяется ко всему сайту: к каталогу, к кабинету и к админ-панели.</p>
+
+        <h3 class="theme-group-title">Обычные фоны</h3>
+        <div class="themes" id="themesBasic">
+          <button data-theme-pick="dark" aria-pressed="false">
+            <span class="swatch s-dark"></span><b>Тёмная (Новогодняя)</b><small>Классический тёмный фон</small>
+          </button>
+          <button data-theme-pick="navy" aria-pressed="false">
+            <span class="swatch s-navy"></span><b>Синяя</b><small>Сочный глубокий синий</small>
+          </button>
+          <button data-theme-pick="light" aria-pressed="false">
+            <span class="swatch s-light"></span><b>Белая</b><small>Светлый, чистый фон</small>
+          </button>
+        </div>
+
+        <h3 class="theme-group-title theme-group-title--exclusive">
+          Эксклюзивные фоны <span class="theme-badge">Exclusive</span>
+        </h3>
+        <div class="themes" id="themesExclusive">
+          <button data-theme-pick="autumn" aria-pressed="false">
+            <span class="swatch s-autumn"></span><b>Осень</b><small>Оранжевый фон и падающие листики</small>
+          </button>
+          <button data-theme-pick="spring" aria-pressed="false">
+            <span class="swatch s-spring"></span><b>Весна</b><small>Свежая зелень и лепестки</small>
+          </button>
+          <button data-theme-pick="summer" aria-pressed="false">
+            <span class="swatch s-summer"></span><b>Лето</b><small>Солнечный градиент и искорки</small>
+          </button>
+        </div>
+      </section>
+
+      <section data-panel="privacy" hidden>
+        <div class="deskTitle">
+          <h2>Конфиденциальность</h2>
+        </div>
+        <p class="lead">Прочитайте политику до конца — тогда станет доступна кнопка «Принимаю».</p>
+        <div class="box pad policy" id="policy" tabindex="0">
+          <h3>Политика конфиденциальности</h3>
+          <p><i>Учебный проект студентов академии «ШАГ». Сайт не является настоящим интернет-магазином и не связан с
+              сетью EVA.</i></p>
+          <h4>1. Какие данные мы сохраняем</h4>
+          <p>Имя, почту, телефон и город, которые вы указываете в кабинете, список ваших аккаунтов, выбранную тему
+            оформления, ваш выбор по cookie, а также товары каталога и демо-заказы.</p>
+          <h4>2. Где они хранятся</h4>
+          <p>Только в вашем браузере (localStorage и sessionStorage). У сайта нет сервера и базы данных, поэтому данные
+            никуда не отправляются и недоступны другим людям.</p>
+          <h4>3. Cookie</h4>
+          <p>Если вы подтвердили cookie, профиль сохраняется надолго. Если выбрали «Без cookie», данные аккаунтов живут
+            только до закрытия вкладки. Свой выбор можно изменить ниже.</p>
+          <h4>4. Передача третьим лицам</h4>
+          <p>Мы ничего не продаём, не передаём и не используем для рекламы. Формы подписки и заказа — демонстрационные,
+            письма и заказы никуда не уходят.</p>
+          <h4>5. Ваши права</h4>
+          <p>Вы можете в любой момент скачать свои данные, удалить аккаунт или полностью очистить данные сайта через
+            браузер.</p>
+          <h4>6. Изменения политики</h4>
+          <p>Учебный проект может меняться. Актуальная версия всегда находится на этой странице.</p>
+          <p class="end">— Конец документа —</p>
+        </div>
+
+        <div class="box pad privacy-actions">
+          <label class="accept"><input type="checkbox" id="acceptPolicy" disabled> <span id="acceptText">Я прочитал(а)
+              политику и принимаю её</span></label>
+          <div class="row">
+            <div>
+              <b>Cookie</b>
+              <p id="cookieState"></p>
+            </div>
+            <div class="btns">
+              <button id="cookieYes">Разрешить</button>
+              <button id="cookieNo">Отклонить</button>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <b>Мои данные</b>
+              <p>Скачать всё, что сохранено об активном аккаунте.</p>
+            </div>
+            <div class="btns"><button id="exportBtn">Скачать JSON</button></div>
+          </div>
+          <div class="row">
+            <div>
+              <b>Удаление</b>
+              <p>Удалить активный аккаунт со всеми его данными.</p>
+            </div>
+            <div class="btns"><button id="deleteBtn" class="danger">Удалить аккаунт</button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="addDialog">
+    <form id="addForm" method="dialog">
+      <h2>Новый аккаунт</h2>
+      <div class="field"><label for="aName">Имя</label><input id="aName" required maxlength="40" autocomplete="off">
+      </div>
+      <div class="field"><label for="aEmail">Почта (необязательно)</label><input id="aEmail" type="email"
+          autocomplete="off"></div>
+      <div class="modal-footer">
+        <button type="button" id="addCancel">Отмена</button>
+        <button type="submit" class="primary">Создать</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog">
+    <form method="dialog">
+      <h2 id="cQuestion"></h2>
+      <p id="cDetails"></p>
+      <div class="modal-footer">
+        <button value="cancel" autofocus>Отмена</button>
+        <button value="yes" id="cAgree" class="danger solid"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="notice" role="status"></div>
+  <script src="cabinet.js"></script>
+</body>
+
+</html>

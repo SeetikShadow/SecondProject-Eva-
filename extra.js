@@ -21,8 +21,8 @@
     if (!grid || !header || !page) return;
 
     const BANNER_KEY = 'promo_banner_v1';
-    const TILES_KEY = 'promo_tiles_v1';
-    const TILES2_KEY = 'promo_tiles2_v1';
+    const TILES_KEY = 'promo_tiles_v2';
+    const TILES2_KEY = 'promo_tiles2_v2';
     const year = new Date().getFullYear();
     const pad = n => String(n).padStart(2, '0');
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -39,21 +39,21 @@
     ];
 
     const DEFAULT_TILES = [
-        { id: 'd1', icon: '🎁', badge: 'до −40%', title: 'Подарочные наборы', text: 'Готовые подарки для всей семьи', ...PALETTES[0], img: '' },
-        { id: 'd2', icon: '🧴', badge: 'до −60%', title: 'Парфюмерия', text: 'Громкие ароматы по цене сезона', ...PALETTES[1], img: '' },
-        { id: 'd3', icon: '🎄', badge: 'хит сезона', title: 'Адвент-календари', text: '24 сюрприза до Нового года', ...PALETTES[2], img: '' },
-        { id: 'd4', icon: '❄️', badge: '2 по цене 1', title: 'Уход зимой', text: 'Кремы и сыворотки для холодов', ...PALETTES[3], img: '' },
-        { id: 'd5', icon: '🪒', badge: 'до −30%', title: 'Мужской уход', text: 'Бритьё, уход и ароматы', ...PALETTES[4], img: '' },
-        { id: 'd6', icon: '💄', badge: '−25% на второй', title: 'Праздничный макияж', text: 'Помады, тени и тушь для вечеринок', ...PALETTES[5], img: '' }
+        { id: 'd1', icon: '🎁', badge: 'до −40%', title: 'Подарочные наборы', text: 'Готовые подарки для всей семьи', ...PALETTES[0], img: 'promo/gifts.jpg' },
+        { id: 'd2', icon: '🧴', badge: 'до −60%', title: 'Парфюмерия', text: 'Громкие ароматы по цене сезона', ...PALETTES[1], img: 'promo/perfume.jpg' },
+        { id: 'd3', icon: '🎄', badge: 'хит сезона', title: 'Адвент-календари', text: '24 сюрприза до Нового года', ...PALETTES[2], img: 'promo/advent.jpg' },
+        { id: 'd4', icon: '❄️', badge: '2 по цене 1', title: 'Уход зимой', text: 'Кремы и сыворотки для холодов', ...PALETTES[3], img: 'promo/winter-care.jpg' },
+        { id: 'd5', icon: '🪒', badge: 'до −30%', title: 'Мужской уход', text: 'Бритьё, уход и ароматы', ...PALETTES[4], img: 'promo/men-care.jpg' },
+        { id: 'd6', icon: '💄', badge: '−25% на второй', title: 'Праздничный макияж', text: 'Помады, тени и тушь для вечеринок', ...PALETTES[5], img: 'promo/lipsticks.jpg' }
     ];
 
     const DEFAULT_TILES2 = [
-        { id: 'e1', icon: '🆕', badge: 'новинки', title: 'Новинки сезона', text: 'Свежие поступления этой недели', ...PALETTES[6], img: '' },
-        { id: 'e2', icon: '🔥', badge: 'хиты продаж', title: 'Выбор покупателей', text: 'То, что берут чаще всего', ...PALETTES[2], img: '' },
-        { id: 'e3', icon: '🏠', badge: 'до −20%', title: 'Для дома', text: 'Уют и порядок в каждой комнате', ...PALETTES[7], img: '' },
-        { id: 'e4', icon: '👩', badge: 'для неё', title: 'Красота и уход', text: 'Косметика, парфюм и аксессуары', ...PALETTES[5], img: '' },
-        { id: 'e5', icon: '👨', badge: 'для него', title: 'Мужская линия', text: 'Всё для ухода и стиля', ...PALETTES[1], img: '' },
-        { id: 'e6', icon: '💝', badge: 'до 20$', title: 'Недорогие подарки', text: 'Приятные мелочи к празднику', ...PALETTES[0], img: '' }
+        { id: 'e1', icon: '🆕', badge: 'новинки', title: 'Новинки сезона', text: 'Свежие поступления этой недели', ...PALETTES[6], img: 'promo/pink-care.jpg' },
+        { id: 'e2', icon: '🎀', badge: 'бесплатно', title: 'Красивая упаковка', text: 'Упакуем ваш заказ в подарок', ...PALETTES[2], img: 'promo/gift-wrap.jpg' },
+        { id: 'e3', icon: '🏠', badge: 'до −20%', title: 'Для дома', text: 'Уют и порядок в каждой комнате', ...PALETTES[7], img: 'promo/candles.jpg' },
+        { id: 'e4', icon: '👩', badge: 'для неё', title: 'Красота и уход', text: 'Косметика, парфюм и аксессуары', ...PALETTES[5], img: 'promo/cherry-box.jpg' },
+        { id: 'e5', icon: '👨', badge: 'для него', title: 'Мужская линия', text: 'Всё для ухода и стиля', ...PALETTES[1], img: 'promo/shaving.jpg' },
+        { id: 'e6', icon: '💝', badge: 'до 20$', title: 'Недорогие подарки', text: 'Приятные мелочи к празднику', ...PALETTES[0], img: 'promo/sweets.jpg' }
     ];
 
     const STRIPS = [
@@ -107,9 +107,13 @@
         return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
     };
 
-    const tileHtml = (t, banner, hidden) => `
-        <article class="tile" ${hidden ? 'aria-hidden="true"' : ''} style="--a:${esc(t.a)};--b:${esc(t.b)};--ink:${esc(t.ink)}">
-            <div class="tile-art"><span>${esc(t.icon)}</span>${t.img ? `<img src="${esc(t.img)}" alt="" onerror="this.remove()">` : ''}</div>
+    const tileHtml = (t, banner, hidden) => {
+        const cover = t.cover && t.img;
+        return `
+        <article class="tile${cover ? ' cover' : ''}" ${hidden ? 'aria-hidden="true"' : ''} style="--a:${esc(t.a)};--b:${esc(t.b)};--ink:${esc(t.ink)}">
+            ${cover
+                ? `<img class="tile-bg" src="${esc(t.img)}" alt="" onerror="this.remove()">`
+                : `<div class="tile-art"><span>${esc(t.icon)}</span>${t.img ? `<img src="${esc(t.img)}" alt="" onerror="this.remove()">` : ''}</div>`}
             <div>
                 <div class="tile-badge">${esc(t.badge)}</div>
                 <h3>${esc(t.title)}</h3>
@@ -120,6 +124,7 @@
                 <span class="tile-more">Полные условия ▸</span>
             </div>
         </article>`;
+    };
 
     header.insertAdjacentHTML('afterend', `
         <section class="topbar promo" id="promoBanner">
@@ -142,6 +147,7 @@
             <div class="strip-view">
                 <div class="strip-track" id="stripTrack${n}"></div>
             </div>
+            ${st.slider ? `<div class="strip-dots" id="stripDots${n}" hidden></div>` : ''}
         </section>`).join(''));
 
     const clock = document.getElementById('promoClock');
@@ -165,6 +171,80 @@
         tick();
     }
 
+    const sliders = {};
+
+    function initSlider(n) {
+        const view = document.querySelector('#' + STRIPS[n].id + ' .strip-view');
+        const track = document.getElementById('stripTrack' + n);
+        const dots = document.getElementById('stripDots' + n);
+        let hover = false;
+        let holdUntil = 0;
+        if (sliders[n]) clearInterval(sliders[n].timer);
+
+        function metrics() {
+            const first = track.firstElementChild;
+            const step = first.offsetWidth + 16;
+            const per = Math.max(1, Math.round((view.clientWidth + 16) / step));
+            return { step, per, pages: Math.ceil(track.children.length / per) };
+        }
+
+        function currentPage() {
+            const { step, per, pages } = metrics();
+            if (view.scrollLeft >= view.scrollWidth - view.clientWidth - 4) return pages - 1;
+            return Math.min(pages - 1, Math.round(view.scrollLeft / (step * per)));
+        }
+
+        function markDots() {
+            const page = currentPage();
+            dots.querySelectorAll('.strip-dot').forEach((dot, i) => {
+                dot.classList.toggle('on', i === page);
+                if (i === page) dot.setAttribute('aria-current', 'true');
+                else dot.removeAttribute('aria-current');
+            });
+        }
+
+        function drawDots() {
+            const { pages } = metrics();
+            dots.hidden = pages < 2;
+            dots.innerHTML = Array.from({ length: pages }, (_, i) =>
+                `<button type="button" class="strip-dot" data-page="${i}" aria-label="Слайд ${i + 1} из ${pages}"></button>`).join('');
+            markDots();
+        }
+
+        function goTo(i) {
+            const { step, per, pages } = metrics();
+            view.scrollTo({ left: ((i % pages) + pages) % pages * step * per, behavior: 'smooth' });
+        }
+
+        let frame = 0;
+        view.onscroll = () => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(markDots);
+        };
+        view.onmouseenter = () => { hover = true; };
+        view.onmouseleave = () => { hover = false; };
+        view.ontouchstart = () => { holdUntil = Date.now() + 8000; };
+        dots.onclick = e => {
+            const dot = e.target.closest('.strip-dot');
+            if (!dot) return;
+            holdUntil = Date.now() + 8000;
+            goTo(Number(dot.dataset.page));
+        };
+
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const timer = calm ? 0 : setInterval(() => {
+            if (hover || document.hidden || Date.now() < holdUntil || dots.hidden) return;
+            goTo(currentPage() + 1);
+        }, 5000);
+
+        sliders[n] = { timer, redraw: drawDots };
+        drawDots();
+    }
+
+    window.addEventListener('resize', () => {
+        Object.values(sliders).forEach(item => item.redraw());
+    });
+
     function renderStrip() {
         const b = loadBanner();
         STRIPS.forEach((st, n) => {
@@ -172,8 +252,14 @@
             const track = document.getElementById('stripTrack' + n);
             const tiles = loadTiles(n);
             strip.hidden = !tiles.length;
+            strip.classList.toggle('strip-slider', !!st.slider);
             if (!tiles.length) {
                 track.innerHTML = '';
+                return;
+            }
+            if (st.slider) {
+                track.innerHTML = tiles.map(t => tileHtml(t, b, false)).join('');
+                initSlider(n);
                 return;
             }
             const half = [];
@@ -273,7 +359,7 @@
 
                 ${STRIPS.map((st, n) => `
                 <div class="inventory pmBox">
-                    <div class="pmHead"><h3 id="pmH${n}"></h3><span>${n ? 'Вторая лента, едет в обратную сторону. ' : 'Первая лента под товарами. '}Порядок меняется стрелками</span></div>
+                    <div class="pmHead"><h3 id="pmH${n}"></h3><span>${n ? 'Вторая лента листается слайдами с кружочками. ' : 'Первая лента под товарами. '}Порядок меняется стрелками</span></div>
                     <div class="line labels promoLine"><span>Блок</span><span>Бейдж</span><span>Цвет</span><span>Действия</span></div>
                     <div id="pmList${n}"></div>
                     <div id="pmEmpty${n}" class="pmEmpty hidden">Блоков нет, лента на сайте скрыта. Добавьте первый блок.</div>
@@ -308,6 +394,7 @@
                         </div>
                         <input id="pmFile" type="file" accept="image/*" class="hidden">
                     </div>
+                    <label class="wide pmCheck"><input type="checkbox" id="pmCover"><span>Фото на весь блок (вместо маленькой картинки справа)</span></label>
                     <div class="modal-footer wide">
                         <button type="button" id="pmCancel" class="btn">Отмена</button>
                         <button type="submit" class="btn btn-green">Сохранить</button>
@@ -496,7 +583,8 @@
                 title: $('pmTitle').value.trim() || 'Заголовок',
                 text: $('pmText').value.trim(),
                 ...chosenPalette(),
-                img: currentImage()
+                img: currentImage(),
+                cover: $('pmCover').checked
             };
         }
 
@@ -508,12 +596,13 @@
         function openModal(tile, n = 0) {
             curStrip = n;
             editing = tile || null;
-            const t = tile || { icon: '🎁', badge: '', title: '', text: '', ...PALETTES[0], img: '' };
+            const t = tile || { icon: '🎁', badge: '', title: '', text: '', ...PALETTES[0], img: '', cover: false };
             $('pmModalTitle').textContent = tile ? 'Редактировать блок' : 'Новый блок';
             $('pmTitle').value = t.title;
             $('pmBadge').value = t.badge;
             $('pmText').value = t.text;
             $('pmIcon').value = t.icon;
+            $('pmCover').checked = !!t.cover;
             pending = t.img && t.img.startsWith('data:') ? t.img : '';
             pathInput.value = pending ? '' : t.img || '';
             fileInput.value = '';

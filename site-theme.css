@@ -1,0 +1,155 @@
+.admin-mode #cabinetLink {
+    display: none
+}
+
+.eva-particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999
+}
+
+.eva-particle {
+    position: absolute;
+    top: -40px;
+    animation-name: evaFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    user-select: none
+}
+
+@keyframes evaFall {
+    0% {
+        transform: translateY(-40px) translateX(0) rotate(0deg)
+    }
+
+    50% {
+        transform: translateY(50vh) translateX(28px) rotate(180deg)
+    }
+
+    100% {
+        transform: translateY(110vh) translateX(-18px) rotate(360deg)
+    }
+}
+
+html[data-theme="dark"] body {
+    background: linear-gradient(135deg, #1b0b3b 0%, #0d0720 100%) !important
+}
+
+html[data-theme="dark"] body .tg-bg {
+    background: radial-gradient(circle at 20% 15%, #3b1775 0%, #160a33 55%, #090414 100%) !important;
+    filter: none !important
+}
+
+html[data-theme="navy"] body {
+    background: linear-gradient(135deg, #073375 0%, #031533 100%) !important
+}
+
+html[data-theme="navy"] body .tg-bg {
+    background: radial-gradient(circle at 20% 15%, #0f56c2 0%, #072c69 55%, #031430 100%) !important;
+    filter: none !important
+}
+
+html[data-theme="navy"] body .tg-blob {
+    background: #1a7dff !important;
+    opacity: .6 !important
+}
+
+html[data-theme="navy"] body .tg-pattern {
+    opacity: .35 !important
+}
+
+html[data-theme="light"] body {
+    background: #eef3f9 !important
+}
+
+html[data-theme="light"] body .tg-bg {
+    background: linear-gradient(160deg, #ffffff 0%, #dbe7f5 100%) !important;
+    filter: none !important
+}
+
+html[data-theme="light"] body .tg-blob {
+    display: none !important
+}
+
+html[data-theme="light"] body .tg-pattern {
+    opacity: .12 !important
+}
+
+html[data-theme="light"] body .catalog-grid .product-card,
+html[data-theme="light"] body header.topbar {
+    box-shadow: 0 4px 16px rgba(20, 40, 80, .12)
+}
+
+html[data-theme="autumn"] body {
+    background: linear-gradient(145deg, #ff7a18 0%, #a83200 55%, #4a1200 100%) !important
+}
+
+html[data-theme="autumn"] body .tg-bg {
+    background: radial-gradient(circle at 20% 15%, #ff9d2e 0%, #c94400 50%, #4d1300 100%) !important;
+    filter: none !important
+}
+
+html[data-theme="autumn"] body .tg-blob {
+    background: #ffb347 !important;
+    opacity: .45 !important
+}
+
+html[data-theme="autumn"] body .tg-pattern {
+    opacity: .22 !important
+}
+
+html[data-theme="spring"] body {
+    background: linear-gradient(145deg, #ff9a9e 0%, #a1e3c4 55%, #3bb273 100%) !important
+}
+
+html[data-theme="spring"] body .tg-bg {
+    background: radial-gradient(circle at 25% 15%, #ffd1dc 0%, #8ee4af 50%, #2d8a61 100%) !important;
+    filter: none !important
+}
+
+html[data-theme="spring"] body .tg-blob {
+    background: #ffb7d5 !important;
+    opacity: .55 !important
+}
+
+html[data-theme="spring"] body .tg-pattern {
+    opacity: .18 !important
+}
+
+html[data-theme="summer"] body {
+    background: linear-gradient(145deg, #00b4db 0%, #0083b0 50%, #f7971e 100%) !important
+}
+
+html[data-theme="summer"] body .tg-bg {
+    background: radial-gradient(circle at 80% 10%, #ffd200 0%, #00b4db 45%, #005b8f 100%) !important;
+    filter: none !important
+}
+
+html[data-theme="summer"] body .tg-blob {
+    background: #ffe066 !important;
+    opacity: .48 !important
+}
+
+html[data-theme="summer"] body .tg-pattern {
+    opacity: .2 !important
+}
+
+html[data-theme="autumn"] body.admin-mode #adminPanel,
+html[data-theme="spring"] body.admin-mode #adminPanel,
+html[data-theme="summer"] body.admin-mode #adminPanel,
+html[data-theme="navy"] body.admin-mode #adminPanel,
+html[data-theme="dark"] body.admin-mode #adminPanel,
+html[data-theme="light"] body.admin-mode #adminPanel {
+    background: rgba(255, 255, 255, .94);
+    border-radius: 16px
+}
+
+html[data-theme] body .tg-pattern {
+    opacity: 1 !important
+}
+
+html[data-theme="light"] body .tg-pattern {
+    opacity: .85 !important
+}

@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="shop.css">
 
   <meta charset="UTF-8" />
+  <script src="site-theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Каталог товаров</title>
   <style>
@@ -442,19 +443,17 @@
       color: #667085;
     }
 
-    body.admin-mode {
-      background: #2e1065;
-      /* тёмно-фиолетовый */
-    }
   </style>
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="extra.css">
+  <link rel="stylesheet" href="site-theme.css">
 </head>
 
 <body>
   <header class="topbar">
     <h1>Каталог товаров</h1><strong class="adminName">Панель администратора</strong>
     <div class="topbar-actions">
+      <button id="cabinetLink" class="btn" onclick="location.href='cabinet.html'">Кабинет</button>
       <button id="openLoginBtn" class="btn btn-dark">Админ</button>
       <button id="logoutBtn" class="btn hidden">Выйти</button>
     </div>

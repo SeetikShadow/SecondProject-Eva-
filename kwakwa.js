@@ -16,35 +16,80 @@ class Card {
     }
 }
 
-const STORAGE_KEY = "catalog_cards_v2";
+const STORAGE_KEY = "catalog_cards_v6";
 const ADMIN_SESSION_KEY = "catalog_admin_active";
 const ADMIN_USER = "admin228";
 const ADMIN_PASSWORD = "1234567890";
 
+// Ссылки на фото товаров: вставь прямую ссылку на картинку (https://...jpg/png/webp).
+// Если поле пустое, берётся локальный файл из папки image.
+const PHOTOS = {
+    1: "https://u.makeup.com.ua/600x600/dfd80ghsqqnl.jpg",
+    2: "https://u.makeup.com.ua/600x600/7ruofjzurtlu.jpg",
+    3: "https://www.maybelline.com/-/media/project/loreal/brand-sites/mny/americas/us/lips-makeup/lipstick/made-for-all/maybelline-lipstick-color-sensational-made-for-all-ruby-for-you-041554564853-o.jpg?rev=9b9e4b0535c94472a0726d91ed3d31b0&cx=0&cy=0&cw=760&ch=1130&hash=E74CFA97EF2F7CCDFA789885CB8BA8C4",
+    4: "https://u.makeup.com.ua/600x600/crd4tc8z0i4s.jpg",
+    5: "https://assets.beiersdorf.com/-/media/images/8/d/4/2/5ad8692e386b4e83950442c47c6d0c4d-web_1010x1180_transparent_png.png?mh=1200&mw=1200&ctx=GH&rx=0&ry=325&rw=1009&rh=528&hash=6ABF3FF02EF83FF63F71F8CBB4E00122",
+    6: "https://cloudinary.images-iherb.com/image/upload/f_auto,q_auto:eco/images/gnr/gnr45450/l/20.jpg",
+    7: "https://whitelabel.dior.com/dw/image/v2/BJSW_PRD/on/demandware.static/-/Sites-pcd-whitelabel-master/default/dw22308ce8/Y1000110/Y1000110_E000001754_E01_GHC.jpg?sw=700&sh=700",
+    8: "https://img01.ztat.net/article/spp-media-p1/0253a96f37994f1cb566b6f240ebc8d0/a820445a02414993a22b970d0fd3f215.jpg?imwidth=800&filter=packshot",
+    9: "https://www.dior.com/uk_ua/beauty/products/sauvage-eau-de-parfum-Y0785220.html",
+    10: "https://rozetka.com.ua/ua/parfumirovannaa-voda-chanel-bleu-de-chanel/g53178075/",
+    11: "https://www.cleanpng.com/png-perfume-versace-men-eau-de-toilette-fashion-vesace-zyck7e/",
+    12: "https://www.cleanpng.com/png-perfume-eau-de-toilette-hugo-boss-deodorant-afters-juh3s1/",
+    13: "https://epicentrk.ua/shop/mplc-stanok-dla-golinna-colovicij-gillette-fusion5-ta-4-zminni-kartridzi-cornij-1f0d5003-38ae-68d2-97b7-9500647bf831.html",
+    14: "https://eva.ua/pr12335/",
+    15: "https://www.loreal-paris.ua/gel-dlya-vmyvannya/hidra-energetyk",
+    16: "https://www.watsons.ua/ru/telo/sredstva-dlya-britya/sredstva-posle-britya/balzam-posle-britya-nivea-men-100-ml-uspokaivaushiy-dlya-chuvstvitelnoy-kozhi-bez-soderzhaniya-spirta-100-ml/p/BP_270310"
+};
+
 const INITIAL_ITEMS = [
     {
-        id: 1, brand: "VILSBY", title: "Диван-ліжко VILSBY 2-місний світлий", price: 270, oldPrice: 900, discount: "-70%", tag: "Чудова пропозиція", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-6.png", featured: false, favorite: false
+        id: 1, brand: "L'ORÉAL PARIS", title: "Тушь для ресниц Telescopic Extra-Black, чёрная", price: 9, oldPrice: 15, discount: "-40%", tag: "Чудова пропозиція", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-6.png", featured: false, favorite: false
     },
     {
-        id: 2, brand: "THORUP", title: "Комод THORUP дуб", price: 192, oldPrice: 480, discount: "-60%", tag: "Чудова пропозиція", rating: 4, delivery: "Доставка", stock: "В наявності", image: "image/image-3.png", featured: false, favorite: false
+        id: 2, brand: "LANCÔME", title: "Парфюмерная вода La Vie Est Belle", price: 48, oldPrice: 120, discount: "-60%", tag: "Чудова пропозиція", rating: 4, delivery: "Доставка", stock: "В наявності", image: "image/image-3.png", featured: false, favorite: false
     },
     {
-        id: 3, brand: "NYRESTAAR", title: "Килим NYRESTAAR 80x150 см чорний", price: 90, oldPrice: 120, discount: "-25%", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-1.png", featured: false, favorite: false
+        id: 3, brand: "MAYBELLINE", title: "Помада Color Sensational Made For All, Ruby For Me", price: 8, oldPrice: 10, discount: "-20%", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-1.png", featured: false, favorite: false
     },
     {
-        id: 4, brand: "BISTRUP", title: "Стілець обідній BISTRUP оливковий дуб", price: 60, oldPrice: null, discount: "", tag: "Новинка", rating: 5, delivery: "Доставка", stock: "В наявності", image: "icons/box.svg", featured: false, favorite: false
+        id: 4, brand: "ESSENCE", title: "Палетка теней The Rose Edition, 9 оттенков", price: 6, oldPrice: null, discount: "", tag: "Новинка", rating: 5, delivery: "Доставка", stock: "В наявності", image: "icons/box.svg", featured: false, favorite: false
     },
     {
-        id: 5, brand: "BISTRUP", title: "Стілець обідній BISTRUP коричневий дуб", price: 57, oldPrice: 60, discount: "-5%", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-2.png", featured: false, favorite: false
+        id: 5, brand: "NIVEA", title: "Soft, увлажняющий крем, 200 мл", price: 5, oldPrice: 6, discount: "-17%", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-2.png", featured: false, favorite: false
     },
     {
-        id: 6, brand: "FLAIS", title: "Лампа настільна ALL-IN-ONE біла тепле світло", price: 45, oldPrice: 50, discount: "-10%", tag: "Новинка", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-4.png", featured: false, favorite: false
+        id: 6, brand: "GARNIER", title: "SkinActive, мицеллярная вода, 400 мл", price: 7, oldPrice: 8, discount: "-13%", tag: "Новинка", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-4.png", featured: false, favorite: false
     },
     {
-        id: 7, brand: "FLAEDSTJERNE", title: "Подушка FLAEDSTJERNE 50x50 см пісочний", price: 25, oldPrice: null, discount: "", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-5.png", featured: true, favorite: false
+        id: 7, brand: "DIOR", title: "Парфюмерная вода J'adore, Limited Edition", price: 85, oldPrice: null, discount: "", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-5.png", featured: true, favorite: false
     },
     {
-        id: 8, brand: "BISTRUP", title: "Стілець обідній BISTRUP оливковий дуб", price: 60, oldPrice: null, discount: "", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-7.png", featured: false, favorite: false
+        id: 8, brand: "ESSIE", title: "Лак для ногтей 312 Spin the Bottle, розовый", price: 7, oldPrice: null, discount: "", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "image/image-7.png", featured: false, favorite: false
+    },
+    {
+        id: 9, brand: "DIOR", title: "Туалетная вода Sauvage, 60 мл", price: 75, oldPrice: null, discount: "", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "icons/box.svg", featured: true, favorite: false
+    },
+    {
+        id: 10, brand: "CHANEL", title: "Парфюмерная вода Bleu de Chanel, 50 мл", price: 95, oldPrice: null, discount: "", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "icons/box.svg", featured: false, favorite: false
+    },
+    {
+        id: 11, brand: "VERSACE", title: "Туалетная вода Eros, 50 мл", price: 55, oldPrice: 70, discount: "-21%", tag: "Чудова пропозиція", rating: 5, delivery: "Доставка", stock: "В наявності", image: "icons/box.svg", featured: false, favorite: false
+    },
+    {
+        id: 12, brand: "PACO RABANNE", title: "Туалетная вода 1 Million, 50 мл", price: 58, oldPrice: 70, discount: "-17%", tag: "", rating: 4.5, delivery: "Доставка", stock: "В наявності", image: "icons/box.svg", featured: false, favorite: false
+    },
+    {
+        id: 13, brand: "GILLETTE", title: "Станок для бритья Fusion5 + 2 кассеты", price: 14, oldPrice: null, discount: "", tag: "Новинка", rating: 5, delivery: "Доставка", stock: "В наявності", image: "icons/box.svg", featured: false, favorite: false
+    },
+    {
+        id: 14, brand: "GILLETTE", title: "Станок для бритья Mach3 + 2 кассеты", price: 11, oldPrice: 13, discount: "-15%", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "icons/box.svg", featured: false, favorite: false
+    },
+    {
+        id: 15, brand: "GILLETTE", title: "Гель для бритья Series Sensitive, 200 мл", price: 4, oldPrice: null, discount: "", tag: "", rating: 5, delivery: "Доставка", stock: "В наявності", image: "icons/box.svg", featured: false, favorite: false
+    },
+    {
+        id: 16, brand: "NIVEA MEN", title: "Лосьон после бритья Sensitive, 100 мл", price: 6, oldPrice: 7, discount: "-14%", tag: "Новинка", rating: 4.5, delivery: "Доставка", stock: "В наявності", image: "icons/box.svg", featured: false, favorite: false
     }
 ];
 
@@ -64,7 +109,7 @@ function persistItems() {
 function initItems() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (!saved) {
-        items = INITIAL_ITEMS.map(obj => new Card(obj));
+        items = INITIAL_ITEMS.map(obj => new Card({ ...obj, image: PHOTOS[obj.id] || obj.image }));
         persistItems();
         return;
     }
@@ -189,11 +234,97 @@ function syncAdminState() {
     }
 }
 
+// ===== Переключение страниц каталога (по 8 карточек) =====
+const PAGE_SIZE = 8;
+let currentPage = 0;
+let pageBusy = false;
+
+const pagerStyle = document.createElement("style");
+pagerStyle.textContent = `
+.catalog-grid { transition: opacity .16s ease, transform .16s ease; }
+.catalog-grid.page-out { opacity: 0; transform: translateX(var(--shift, 0px)); }
+.catalog-pager { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 22px auto 8px; width: fit-content; padding: 8px 14px; background: rgba(255,255,255,.92); border-radius: 999px; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+.catalog-pager.hidden { display: none; }
+.pg-btn { min-width: 38px; height: 38px; padding: 0 10px; border: none; border-radius: 999px; background: transparent; color: #222; font-size: 15px; font-weight: 700; cursor: pointer; transition: background .15s, color .15s, transform .15s; }
+.pg-btn:hover:not(:disabled):not(.active) { background: #e5e7eb; }
+.pg-btn:active:not(:disabled) { transform: scale(.94); }
+.pg-btn.active { background: #222; color: #fff; cursor: default; }
+.pg-btn:disabled { opacity: .35; cursor: not-allowed; }
+.pg-arrow { font-size: 20px; line-height: 1; }
+@media (prefers-reduced-motion: reduce) { .catalog-grid { transition: none; } }
+`;
+document.head.appendChild(pagerStyle);
+
+const pager = document.createElement("nav");
+pager.id = "catalogPager";
+pager.className = "catalog-pager hidden";
+pager.setAttribute("aria-label", "Страницы каталога");
+catalogGrid.after(pager);
+
+function pageCount() {
+    return Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+}
+
+function pageItems() {
+    currentPage = Math.min(currentPage, pageCount() - 1);
+    return items.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
+}
+
+function goToPage(n) {
+    n = Math.max(0, Math.min(pageCount() - 1, n));
+    if (n === currentPage || pageBusy) return;
+    const dir = n > currentPage ? 1 : -1;
+    pageBusy = true;
+    catalogGrid.style.setProperty("--shift", `${-24 * dir}px`);
+    catalogGrid.classList.add("page-out");
+    setTimeout(() => {
+        // меняем карточки, пока сетка невидима, и выезжаем с другой стороны
+        catalogGrid.style.transition = "none";
+        catalogGrid.style.setProperty("--shift", `${24 * dir}px`);
+        currentPage = n;
+        renderCatalog();
+        void catalogGrid.offsetWidth;
+        catalogGrid.style.transition = "";
+        catalogGrid.classList.remove("page-out");
+        setTimeout(() => { pageBusy = false; }, 160);
+    }, 160);
+}
+
+function renderPager() {
+    const total = pageCount();
+    const hide = isAdminMode || total < 2;
+    pager.classList.toggle("hidden", hide);
+    pager.replaceChildren();
+    if (hide) return;
+
+    const makeBtn = (label, aria, page, extraClass, disabled) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pg-btn " + extraClass;
+        b.textContent = label;
+        b.setAttribute("aria-label", aria);
+        b.disabled = disabled;
+        b.addEventListener("click", () => goToPage(page));
+        return b;
+    };
+
+    pager.appendChild(makeBtn("‹", "Предыдущая страница", currentPage - 1, "pg-arrow", currentPage === 0));
+    for (let i = 0; i < total; i++) {
+        const active = i === currentPage;
+        const b = makeBtn(String(i + 1), "Страница " + (i + 1), i, "pg-num" + (active ? " active" : ""), false);
+        if (active) b.setAttribute("aria-current", "page");
+        pager.appendChild(b);
+    }
+    pager.appendChild(makeBtn("›", "Следующая страница", currentPage + 1, "pg-arrow", currentPage === total - 1));
+}
+
 function renderCatalog() {
+
     catalogGrid.innerHTML = "";
+    renderPager();
     if (isAdminMode) return renderAdmin();
 
-    items.forEach(item => {
+    pageItems().forEach(item => {
         const cardEl = document.createElement("article");
         cardEl.className = item.featured ? "product-card featured" : "product-card";
 

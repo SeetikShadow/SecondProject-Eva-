@@ -1264,3 +1264,101 @@ body {
         flex-direction: column-reverse;
     }
 }
+
+.tile.cover {
+    color: #ffffff;
+}
+
+.tile-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tile.cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+.tile.cover> :not(.tile-bg) {
+    position: relative;
+    z-index: 1;
+}
+
+.tile.cover :is(h3, p) {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+#promoForm label.pmCheck {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#promoForm label.pmCheck input {
+    width: 18px;
+    height: 18px;
+    accent-color: #ff862e;
+}
+
+.tile:has(.tile-art img) {
+    color: #ffffff;
+    background: #14182a;
+}
+
+.tile:has(.tile-art img) .tile-art {
+    position: absolute;
+    inset: 0;
+    right: 0;
+    top: 0;
+    transform: none;
+    filter: none;
+    font-size: 0;
+    z-index: 0;
+}
+
+.tile:has(.tile-art img) .tile-art img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+}
+
+.tile:has(.tile-art img)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(8, 10, 24, 0.86) 0%, rgba(8, 10, 24, 0.55) 42%, rgba(8, 10, 24, 0) 72%),
+        linear-gradient(0deg, rgba(8, 10, 24, 0.55) 0%, rgba(8, 10, 24, 0) 38%);
+}
+
+.tile:has(.tile-art img)> :not(.tile-art) {
+    position: relative;
+    z-index: 2;
+}
+
+.tile:has(.tile-art img) h3,
+.tile:has(.tile-art img) p {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.tile:has(.tile-art img) .tile-badge {
+    background: #ffffff;
+    color: #111111;
+}
+
+.tile:has(.tile-art img) .tile-more {
+    color: #ffffff;
+    opacity: 0.9;
+}
